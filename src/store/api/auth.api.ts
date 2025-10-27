@@ -1,4 +1,4 @@
-import { baseApi } from "@/api";
+import { baseApi } from ".";
 
 export const authApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
@@ -9,4 +9,4 @@ export const authApi = baseApi.injectEndpoints({
   }),
 });
 
-export const { useGetUserQuery } = authApi;
+export const { useGetUserQuery, useLazyGetUserQuery } = authApi;
