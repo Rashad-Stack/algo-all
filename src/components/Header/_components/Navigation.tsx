@@ -11,7 +11,7 @@ export default function Navigation() {
           </NavLink>
         </li>
       ))}
-      <Link to="/login">
+      <Link to="/auth">
         <Button className="cursor-pointer text-sm font-normal">
           Get Started
         </Button>

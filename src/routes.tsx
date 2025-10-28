@@ -1,5 +1,8 @@
 import Home from "@/pages/Home";
 import HomeLayout from "@/pages/Home/layout";
+import Auth from "./pages/auth";
+import SigninForm from "./pages/auth/_components/SigninForm";
+import SignupForm from "./pages/auth/_components/SignupForm";
 
 export default [
   {
@@ -9,6 +12,17 @@ export default [
       {
         index: true,
         element: <Home />,
+      },
+    ],
+  },
+  {
+    path: "/auth",
+    element: <Auth />,
+    children: [
+      { index: true, element: <SignupForm /> },
+      {
+        path: "signin",
+        element: <SigninForm />,
       },
     ],
   },

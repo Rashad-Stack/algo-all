@@ -1,5 +1,6 @@
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import { Toaster } from "@/components/ui/sonner";
 import { Helmet } from "react-helmet-async";
 import { Outlet } from "react-router";
 
@@ -107,6 +108,7 @@ export default function HomeLayout() {
         <Outlet />
       </main>
       <Footer />
+      <Toaster />
     </>
   );
 }

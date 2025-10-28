@@ -39,7 +39,7 @@ export default function MobileNavigation() {
         </div>
 
         <SheetClose asChild>
-          <Link to="/login">
+          <Link to="/auth">
             <Button className="w-full cursor-pointer text-sm font-normal">
               Get Started
             </Button>
