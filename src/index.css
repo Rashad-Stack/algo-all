@@ -1,6 +1,9 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+/* Google Fonts - Symbol Support */
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Symbols:wght@400&family=Noto+Sans+Symbols+2:wght@400&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap");
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -39,6 +42,11 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Font Family Extensions for Tailwind v4 */
+  --font-family-symbols:
+    "Noto Sans Symbols", "Noto Sans Symbols 2", system-ui, sans-serif;
+  --font-family-material: "Material Symbols Outlined", system-ui, sans-serif;
 }
 
 :root {
@@ -76,45 +84,84 @@
   --sidebar-ring: oklch(0.709 0.01 56.259);
 }
 
-/* .dark {
-  --background: #171717;
-  --foreground: #E6EDFF;
-  --card: #EF8B1D;
-  --card-foreground: #E6EDFF;
-  --popover: #EF8B1D;
-  --popover-foreground: #E6EDFF;
-  --primary: #EBEBEA;
-  --primary-foreground: #EF8B1D;
-  --secondary: oklch(0.268 0.007 34.298);
-  --secondary-foreground: #E6EDFF;
-  --muted: oklch(0.268 0.007 34.298);
-  --muted-foreground: oklch(0.709 0.01 56.259);
-  --accent: oklch(0.268 0.007 34.298);
-  --accent-foreground: #E6EDFF;
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: #BDC1CA;
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: #EF8B1D;
-  --sidebar-foreground: #E6EDFF;
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: #E6EDFF;
-  --sidebar-accent: oklch(0.268 0.007 34.298);
-  --sidebar-accent-foreground: #E6EDFF;
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: #BDC1CA;
-} */
-
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+@layer components {
+  /* Symbol Font Classes */
+  .font-symbols {
+    font-family: var(--font-family-symbols);
+  }
+
+  .font-material {
+    font-family: var(--font-family-material);
+    font-weight: normal;
+    font-style: normal;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-feature-settings: "liga";
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Material Symbol Variants */
+  .material-outlined {
+    @apply font-material;
+    font-variation-settings:
+      "FILL" 0,
+      "wght" 400,
+      "GRAD" 0,
+      "opsz" 24;
+  }
+
+  .material-filled {
+    @apply font-material;
+    font-variation-settings:
+      "FILL" 1,
+      "wght" 400,
+      "GRAD" 0,
+      "opsz" 24;
+  }
+
+  /* Trading Symbol Classes */
+  .trading-symbol {
+    @apply font-symbols text-sm font-normal;
+  }
+
+  .chart-symbol {
+    @apply font-symbols text-lg leading-none;
+  }
+}
+
+@layer utilities {
+  /* Font Size Utilities for Symbols */
+  .text-symbol-xs {
+    font-size: 12px;
+  }
+  .text-symbol-sm {
+    font-size: 16px;
+  }
+  .text-symbol-md {
+    font-size: 20px;
+  }
+  .text-symbol-lg {
+    font-size: 24px;
+  }
+  .text-symbol-xl {
+    font-size: 32px;
+  }
+  .text-symbol-2xl {
+    font-size: 48px;
   }
 }
