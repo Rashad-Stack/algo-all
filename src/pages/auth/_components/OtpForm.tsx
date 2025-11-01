@@ -18,6 +18,7 @@ import useOtp from "./use-otp";
 import Icon from "@/components/Icon";
 import { ChevronLeft } from "lucide-react";
 import { Link } from "react-router";
+import ResendOtp from "./ResendOtp";
 
 export default function OtpForm() {
   const { form, onSubmit } = useOtp();
@@ -87,17 +88,11 @@ export default function OtpForm() {
             )}
           />
 
-          <div className="mt-2.5 flex w-full justify-between">
+          <div className="mt-2.5 flex w-full items-center justify-between">
             <p className="text-muted-foreground text-base font-normal">
               Didn't receive the code?
             </p>
-
-            <Link
-              to="/auth/resend-otp"
-              className="text-primary text-base font-normal underline"
-            >
-              Resend Code
-            </Link>
+            <ResendOtp />
           </div>
 
           <div className="mt-4 flex w-full flex-col items-center justify-center gap-4 md:mt-[75px]">

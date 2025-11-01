@@ -3,6 +3,7 @@ import HomeLayout from "@/pages/Home/layout";
 import Auth from "./pages/auth";
 import ForgotPasswordForm from "./pages/auth/_components/ForgotPasswordForm";
 import OtpForm from "./pages/auth/_components/OtpForm";
+import ResetPasswordForm from "./pages/auth/_components/ResetPasswordForm";
 import SigninForm from "./pages/auth/_components/SigninForm";
 import SignupForm from "./pages/auth/_components/SignupForm";
 
@@ -33,6 +34,10 @@ export default [
       {
         path: "verify-otp",
         element: <OtpForm />,
+      },
+      {
+        path: "reset-password",
+        element: <ResetPasswordForm />,
       },
     ],
   },

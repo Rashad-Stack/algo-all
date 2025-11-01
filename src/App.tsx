@@ -15,7 +15,7 @@ function App() {
       <Provider store={store}>
         <PersistGate loading={<div>Loading...</div>} persistor={persistor}>
           <RouterProvider router={router} />
-          <Toaster position="top-center" richColors />
+          <Toaster position="top-center" richColors duration={500} />
         </PersistGate>
       </Provider>
     </HelmetProvider>

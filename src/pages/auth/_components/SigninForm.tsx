@@ -37,7 +37,7 @@ export default function SigninForm() {
           </h2>
           <p className="text-background mt-2 text-center text-sm font-normal">
             Don't have an account?{" "}
-            <Link to="/auth/signup" className="text-primary hover:underline">
+            <Link to="/auth" className="text-primary hover:underline">
               Sign up
             </Link>
           </p>
