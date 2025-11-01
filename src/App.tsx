@@ -3,6 +3,7 @@ import { Provider } from "react-redux";
 import { createBrowserRouter } from "react-router";
 import { RouterProvider } from "react-router/dom";
 import { PersistGate } from "redux-persist/integration/react";
+import { Toaster } from "./components/ui/sonner";
 import routes from "./routes";
 import { persistor, store } from "./store";
 
@@ -14,6 +15,7 @@ function App() {
       <Provider store={store}>
         <PersistGate loading={<div>Loading...</div>} persistor={persistor}>
           <RouterProvider router={router} />
+          <Toaster position="top-center" richColors />
         </PersistGate>
       </Provider>
     </HelmetProvider>
