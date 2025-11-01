@@ -1,6 +1,7 @@
 import Home from "@/pages/Home";
 import HomeLayout from "@/pages/Home/layout";
 import Auth from "./pages/auth";
+import ForgotPasswordForm from "./pages/auth/_components/ForgotPasswordForm";
 import SigninForm from "./pages/auth/_components/SigninForm";
 import SignupForm from "./pages/auth/_components/SignupForm";
 
@@ -23,6 +24,10 @@ export default [
       {
         path: "signin",
         element: <SigninForm />,
+      },
+      {
+        path: "forgot-password",
+        element: <ForgotPasswordForm />,
       },
     ],
   },
