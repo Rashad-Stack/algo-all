@@ -1,4 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
@@ -27,6 +28,11 @@ const formSchema = z
   });
 
 export default function useSignup() {
+  const [type, setType] = useState({
+    password: true,
+    confirmPassword: true,
+  });
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -37,6 +43,13 @@ export default function useSignup() {
       confirmPassword: "",
     },
   });
+
+  const togglePasswordVisibility = (field: "password" | "confirmPassword") => {
+    setType((prev) => ({
+      ...prev,
+      [field]: !prev[field],
+    }));
+  };
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     console.log("🚀 ~ use-signup.ts:43 ~ onSubmit ~ values:", values);
@@ -56,5 +69,5 @@ export default function useSignup() {
     }
   }
 
-  return { form, onSubmit };
+  return { form, onSubmit, type, togglePasswordVisibility };
 }
