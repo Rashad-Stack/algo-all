@@ -1,6 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { useLocation } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 import { toast } from "sonner";
 import { z } from "zod";
 
@@ -16,8 +16,9 @@ const formSchema = z.object({
 });
 
 export default function useOtp() {
+  const navigate = useNavigate();
   const { state } = useLocation();
-  const email = state?.email;
+  const contact = state?.contact;
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -27,7 +28,7 @@ export default function useOtp() {
   });
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log("🚀 ~ use-otp.ts:27 ~ onSubmit ~ values:", values, email);
+    console.log("🚀 ~ use-otp.ts:27 ~ onSubmit ~ values:", values, contact);
 
     const toastId = toast.loading("Verifying otp...");
 
@@ -35,6 +36,8 @@ export default function useOtp() {
       // Simulate API call
       await new Promise((resolve) => setTimeout(resolve, 2000));
       toast.success("OTP verified successfully!", { id: toastId });
+      form.reset();
+      navigate("/auth/reset-password", { state });
     } catch (error) {
       const err = error as Error;
       console.error(err);
