@@ -26,7 +26,7 @@ export default function SignupForm() {
     <Form {...form}>
       <form
         onSubmit={form.handleSubmit(onSubmit)}
-        className="rounded-[50px] border border-[#404040] bg-[radial-gradient(62.62%_72.6%_at_50.09%_0%,rgba(49,48,48,0.50)_0%,rgba(49,48,48,0.10)_100%)] p-6 shadow-[0_4px_4px_0_rgba(0,0,0,0.25)] max-sm:px-4 md:min-w-[531px]"
+        className="rounded-[50px] border border-[#404040] bg-[radial-gradient(62.62%_72.6%_at_50.09%_0%,rgba(49,48,48,0.50)_0%,rgba(49,48,48,0.10)_100%)] p-6 shadow-[0_4px_4px_0_rgba(0,0,0,0.25)] max-sm:mt-4 max-sm:px-4 md:min-w-[531px]"
       >
         <div className="flex w-full flex-col items-center">
           <Icon src="/icons/logo.svg" />
@@ -55,7 +55,7 @@ export default function SignupForm() {
                   Phone/Email
                 </FormLabel>
                 <FormControl>
-                  <InputGroup {...field}>
+                  <InputGroup {...field} className="bg-input py-5">
                     <InputGroupInput
                       placeholder="Enter your mail/ phone number"
                       className="text-muted-foreground"
@@ -79,7 +79,7 @@ export default function SignupForm() {
                   First Name
                 </FormLabel>
                 <FormControl>
-                  <InputGroup {...field}>
+                  <InputGroup {...field} className="bg-input py-5">
                     <InputGroupInput
                       placeholder="Enter your first name"
                       className="text-muted-foreground"
@@ -103,7 +103,7 @@ export default function SignupForm() {
                   Last Name
                 </FormLabel>
                 <FormControl>
-                  <InputGroup {...field}>
+                  <InputGroup {...field} className="bg-input py-5">
                     <InputGroupInput
                       placeholder="Enter your last name"
                       className="text-muted-foreground"
@@ -127,7 +127,7 @@ export default function SignupForm() {
                   Password
                 </FormLabel>
                 <FormControl>
-                  <InputGroup {...field}>
+                  <InputGroup {...field} className="bg-input py-5">
                     <InputGroupInput
                       placeholder="Enter your password"
                       type={type.confirmPassword ? "text" : "password"}
@@ -162,7 +162,7 @@ export default function SignupForm() {
                   Confirm Password
                 </FormLabel>
                 <FormControl>
-                  <InputGroup {...field}>
+                  <InputGroup {...field} className="bg-input py-5">
                     <InputGroupInput
                       placeholder="Re-Enter your password"
                       type={type.confirmPassword ? "text" : "password"}
@@ -201,6 +201,16 @@ export default function SignupForm() {
           </div>
         </div>
       </form>
+      <p className="text-muted-foreground mx-auto mt-6.5 text-center text-sm font-normal max-sm:max-w-[350px]">
+        By signing up, you agree to our&nbsp;
+        <Link to={"#"} className="text-primary underline">
+          Terms of Service
+        </Link>
+        &nbsp;and&nbsp;
+        <Link to={"#"} className="text-primary underline">
+          Privacy Policy.
+        </Link>
+      </p>
     </Form>
   );
 }
