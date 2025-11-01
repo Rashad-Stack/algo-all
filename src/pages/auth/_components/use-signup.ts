@@ -1,6 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
+import { useNavigate } from "react-router";
 import { toast } from "sonner";
 import { z } from "zod";
 
@@ -28,6 +29,8 @@ const formSchema = z
   });
 
 export default function useSignup() {
+  const navigate = useNavigate();
+
   const [type, setType] = useState({
     password: true,
     confirmPassword: true,
@@ -60,6 +63,8 @@ export default function useSignup() {
       // Simulate API call
       await new Promise((resolve) => setTimeout(resolve, 2000));
       toast.success("Account created successfully!", { id: toastId });
+      navigate("/auth/choose-platform");
+      form.reset();
     } catch (error) {
       const err = error as Error;
       console.error(err);

@@ -1,6 +1,7 @@
 import Home from "@/pages/Home";
 import HomeLayout from "@/pages/Home/layout";
 import Auth from "./pages/auth";
+import ChoosePlatformForm from "./pages/auth/_components/ChoosePlatformForm";
 import ForgotPasswordForm from "./pages/auth/_components/ForgotPasswordForm";
 import OtpForm from "./pages/auth/_components/OtpForm";
 import ResetPasswordForm from "./pages/auth/_components/ResetPasswordForm";
@@ -38,6 +39,10 @@ export default [
       {
         path: "reset-password",
         element: <ResetPasswordForm />,
+      },
+      {
+        path: "choose-platform",
+        element: <ChoosePlatformForm />,
       },
     ],
   },
