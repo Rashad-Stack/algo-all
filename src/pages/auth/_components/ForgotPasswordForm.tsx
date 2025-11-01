@@ -40,7 +40,7 @@ export default function ForgotPasswordForm() {
             </Link>
           </p>
         </div>
-        <div className="w-full">
+        <div className="mt-6 w-full">
           <FormField
             control={form.control}
             name="contact"
@@ -65,7 +65,7 @@ export default function ForgotPasswordForm() {
             )}
           />
 
-          <div className="flex justify-center">
+          <div className="mt-4 flex justify-center md:mt-7">
             <Button
               type="submit"
               className="mt-7 w-full max-w-[355px] cursor-pointer rounded-sm bg-[#5773BF] text-base font-normal"

@@ -1,5 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
+import { useNavigate } from "react-router";
 import { toast } from "sonner";
 import { z } from "zod";
 
@@ -15,6 +16,8 @@ const formSchema = z.object({
 });
 
 export default function useForgotPassword() {
+  const navigate = useNavigate();
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -32,6 +35,7 @@ export default function useForgotPassword() {
       await new Promise((resolve) => setTimeout(resolve, 2000));
       toast.success("Password reset otp sent successfully!", { id: toastId });
       form.reset();
+      navigate("/auth/verify-otp", { state: { contact: values.contact } });
     } catch (error) {
       const err = error as Error;
       console.error(err);
