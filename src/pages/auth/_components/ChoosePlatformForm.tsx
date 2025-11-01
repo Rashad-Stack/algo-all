@@ -51,7 +51,7 @@ export default function ChoosePlatformForm() {
                   <RadioGroup
                     onValueChange={field.onChange}
                     defaultValue={field.value}
-                    className="grid grid-cols-2 sm:grid-cols-5"
+                    className="grid grid-cols-4 sm:grid-cols-5"
                   >
                     {platforms.map((platform) => (
                       <div

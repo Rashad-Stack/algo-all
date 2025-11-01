@@ -6,7 +6,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/animate-ui/components/radix/dialog";
+} from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 import type { PropsWithChildren } from "react";
 import { useSearchParams } from "react-router";

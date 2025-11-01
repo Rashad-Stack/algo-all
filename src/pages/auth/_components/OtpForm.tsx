@@ -16,12 +16,15 @@ import {
 import useOtp from "./use-otp";
 
 import Icon from "@/components/Icon";
+import useModal from "@/components/Modal/useModal";
 import { ChevronLeft } from "lucide-react";
 import { Link } from "react-router";
 import ResendOtp from "./ResendOtp";
 
 export default function OtpForm() {
+  const { getParams } = useModal();
   const { form, onSubmit } = useOtp();
+  const redirect = getParams("redirect");
 
   return (
     <Form {...form}>
@@ -107,7 +110,7 @@ export default function OtpForm() {
             </Button>
 
             <Link
-              to={"/auth/forgot-password"}
+              to={redirect ? "/auth" : "/auth/forgot-password"}
               className="text-symbol-xs text-muted-foreground flex items-center font-normal"
             >
               <span>Go Back</span> <ChevronLeft size={20} strokeWidth={1} />

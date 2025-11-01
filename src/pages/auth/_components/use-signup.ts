@@ -63,7 +63,9 @@ export default function useSignup() {
       // Simulate API call
       await new Promise((resolve) => setTimeout(resolve, 2000));
       toast.success("Account created successfully!", { id: toastId });
-      navigate("/auth/choose-platform");
+      navigate(`/auth/verify-otp/?redirect=/dashboard`, {
+        state: { contact: values.contact },
+      });
       form.reset();
     } catch (error) {
       const err = error as Error;

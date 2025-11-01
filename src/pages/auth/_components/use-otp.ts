@@ -1,3 +1,4 @@
+import useModal from "@/components/Modal/useModal";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { useLocation, useNavigate } from "react-router";
@@ -16,9 +17,11 @@ const formSchema = z.object({
 });
 
 export default function useOtp() {
+  const { getParams } = useModal();
   const navigate = useNavigate();
   const { state } = useLocation();
   const contact = state?.contact;
+  const redirect = getParams("redirect");
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -37,6 +40,11 @@ export default function useOtp() {
       await new Promise((resolve) => setTimeout(resolve, 2000));
       toast.success("OTP verified successfully!", { id: toastId });
       form.reset();
+      if (redirect) {
+        navigate(redirect as string);
+        return;
+      }
+
       navigate("/auth/reset-password", { state });
     } catch (error) {
       const err = error as Error;
