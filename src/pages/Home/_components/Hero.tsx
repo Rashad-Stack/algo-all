@@ -3,8 +3,8 @@ import { Button } from "@/components/ui/button";
 
 export default function Hero() {
   return (
-    <section className="min-h-[calc(100vh-85px)] bg-[#18212D] bg-[url('/images/home-hero.svg')] bg-cover bg-center">
-      <div className="container mx-auto grid min-h-[calc(100vh-85px)] place-content-center py-5 max-2xl:px-4">
+    <section className="min-h-[calc(100vh-80px)] bg-[#18212D] bg-[url('/images/home-hero.svg')] bg-cover bg-center">
+      <div className="container mx-auto grid min-h-[calc(100vh-80px)] place-content-center py-5 max-2xl:px-4">
         <h2 className="text-normal text-symbol-xl max-w-[868px] text-center text-white sm:text-7xl">
           Advanced Stock Trading Strategies
         </h2>
