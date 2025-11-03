@@ -12,13 +12,13 @@ export default function Product() {
           <Link to="/pricing">Pricing</Link>
         </li>
         <li>
-          <Link to="/blog">API Documentation</Link>
+          <Link to="/api-documentation">API Documentation</Link>
         </li>
         <li>
-          <Link to="/contact">Integrations</Link>
+          <Link to="/integrations">Integrations</Link>
         </li>
         <li>
-          <Link to="/contact">Security</Link>
+          <Link to="/security">Security</Link>
         </li>
       </ul>
     </div>
