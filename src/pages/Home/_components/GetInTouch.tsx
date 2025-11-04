@@ -1,9 +1,10 @@
 import Icon from "@/components/Icon";
+import ContactForm from "./ContactForm";
 
 export default function GetInTouch() {
   return (
-    <section className="bg-white pt-20 pb-[104px]">
-      <div className="container mx-auto max-w-7xl py-20.5 max-2xl:px-4 sm:py-20">
+    <section className="bg-white pt-20 pb-[104px] sm:pb-20">
+      <div className="container mx-auto max-w-7xl max-2xl:px-4">
         <div className="mx-auto flex max-w-[810px] flex-col items-center">
           <h1 className="text-center text-4xl leading-10 font-normal text-[#202937] max-sm:max-w-xs sm:text-5xl">
             Get in
@@ -16,8 +17,8 @@ export default function GetInTouch() {
           </p>
         </div>
 
-        <div className="mt-[68px] flex flex-col">
-          <div className="space-y-8">
+        <div className="mt-[68px] flex flex-col sm:flex-row sm:gap-[72px]">
+          <div className="flex-1 space-y-8">
             <div className="rounded-xl p-6 shadow-md">
               <div className="flex items-center gap-3">
                 <Icon src="/icons/email-primary.svg" className="size-6" />
@@ -73,6 +74,7 @@ export default function GetInTouch() {
               </p>
             </div>
           </div>
+          <ContactForm />
         </div>
       </div>
     </section>
