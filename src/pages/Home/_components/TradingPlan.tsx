@@ -79,6 +79,11 @@ export default function TradingPlan() {
             </div>
           ))}
         </div>
+
+        <p className="mt-[35.1px] text-center text-[15.75px] leading-6 font-normal text-[#65758B]">
+          All plans include our core trading tools and 30-day money-back
+          guarantee
+        </p>
       </div>
     </section>
   );
