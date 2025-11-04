@@ -69,9 +69,9 @@ export default function GetInTouch() {
               <p className="mt-[13px] text-sm leading-5 font-normal text-[#65758B]">
                 Our headquarters in the financial district
               </p>
-              <p className="mt-7 max-w-[180px] p-0 text-base leading-7 font-normal text-[#202937]">
+              <address className="mt-7 max-w-[180px] p-0 text-base leading-7 font-normal text-[#202937] not-italic">
                 123 Trading Street Financial District New York, NY 10004
-              </p>
+              </address>
             </div>
           </div>
           <ContactForm />

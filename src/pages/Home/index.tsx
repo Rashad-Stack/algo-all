@@ -1,3 +1,4 @@
+import Faq from "./_components/Faq";
 import GetInTouch from "./_components/GetInTouch";
 import Hero from "./_components/Hero";
 import SmartTradingFeature from "./_components/SmartTradingFeature";
@@ -10,6 +11,7 @@ export default function Home() {
       <SmartTradingFeature />
       <TradingPlan />
       <GetInTouch />
+      <Faq />
     </main>
   );
 }

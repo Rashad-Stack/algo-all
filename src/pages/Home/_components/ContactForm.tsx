@@ -32,7 +32,7 @@ export default function ContactForm() {
           </p>
         </div>
 
-        <div className="mt-[27px] space-y-4">
+        <div className="mt-[27px] grid gap-4 sm:grid-cols-2">
           <FormField
             control={form.control}
             name="name"
@@ -77,7 +77,7 @@ export default function ContactForm() {
             control={form.control}
             name="subject"
             render={({ field }) => (
-              <FormItem>
+              <FormItem className="col-span-full">
                 <FormLabel className="text-sm leading-5 font-normal text-[#202937]">
                   Subject *
                 </FormLabel>
@@ -97,7 +97,7 @@ export default function ContactForm() {
             control={form.control}
             name="message"
             render={({ field }) => (
-              <FormItem>
+              <FormItem className="col-span-full">
                 <FormLabel className="text-sm leading-5 font-normal text-[#202937]">
                   Message *
                 </FormLabel>
