@@ -6,7 +6,7 @@ import Navigation from "./_components/Navigation";
 export default function Header() {
   const isMobile = useMediaQuery("(max-width: 768px)");
   return (
-    <header className="sticky top-0 bg-[#FFFFFF]">
+    <header className="sticky top-0 z-50 bg-[#FFFFFF]">
       <nav>
         <div className="container mx-auto max-2xl:px-4">
           <div className="flex items-center justify-between py-4">

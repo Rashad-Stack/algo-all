@@ -25,7 +25,7 @@ export default function TradingPlan() {
               className={cn(
                 "flex flex-col items-center rounded-xl bg-white p-[26.25px]",
                 { "border-primary relative border": plan.popular },
-                { "shadow-md": !plan.popular },
+                { "scale-95 shadow-md": !plan.popular },
               )}
             >
               {plan.popular && (
