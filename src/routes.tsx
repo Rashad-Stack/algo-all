@@ -56,6 +56,26 @@ export default [
         index: true,
         element: <Dashboard />,
       },
+      {
+        path: "strategies",
+        element: <div>Strategies Page</div>,
+      },
+      {
+        path: "strategy-analyzer",
+        element: <div>Strategy Analyzer Page</div>,
+      },
+      {
+        path: "strategy-builder",
+        element: <div>Strategy Builder Page</div>,
+      },
+      {
+        path: "performance",
+        element: <div>Performance Page</div>,
+      },
+      {
+        path: "community",
+        element: <div>Community Page</div>,
+      },
     ],
   },
 ];

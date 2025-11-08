@@ -1,5 +1,7 @@
 /* Google Fonts - Symbol Support */
 @import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Symbols:wght@400&family=Noto+Sans+Symbols+2:wght@400&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
 
 @import "tailwindcss";
 @import "tw-animate-css";
@@ -49,13 +51,15 @@
   --font-family-symbols:
     "Noto Sans Symbols", "Noto Sans Symbols 2", system-ui, sans-serif;
   --font-family-material: "Material Symbols Outlined", system-ui, sans-serif;
+  --font-family-sans: "Noto Sans", system-ui, sans-serif;
+  --font-family-roboto: "Roboto", system-ui, sans-serif;
 }
 
 :root {
   --radius: 0.625rem;
   --background: #e6edff;
   --foreground: #171717;
-  --card: #ffffff;
+  --card: ##ffffff;
   --card-foreground: #171717;
   --popover: #e6edff;
   --popover-foreground: #171717;
@@ -90,15 +94,31 @@
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring/50 font-sans;
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans;
   }
 }
 
 /* Custom Utilities for Tailwind v4 */
+
+@utility font-sans {
+  font-family: var(--font-family-sans);
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  font-variation-settings: "wdth" 100;
+}
+
+@utility font-roboto {
+  font-family: var(--font-family-roboto);
+  font-weight: 400;
+  font-style: normal;
+  font-variation-settings: "wdth" 100;
+}
+
 @utility font-symbols {
   font-family: var(--font-family-symbols);
 }
