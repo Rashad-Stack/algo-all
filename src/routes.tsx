@@ -1,5 +1,7 @@
 import Home from "@/pages/Home";
 import HomeLayout from "@/pages/Home/layout";
+import Dashboard from "./Dashboard";
+import DashboardLayout from "./Dashboard/Layout";
 import Auth from "./pages/auth";
 import ChoosePlatformForm from "./pages/auth/_components/ChoosePlatformForm";
 import ForgotPasswordForm from "./pages/auth/_components/ForgotPasswordForm";
@@ -43,6 +45,16 @@ export default [
       {
         path: "choose-platform",
         element: <ChoosePlatformForm />,
+      },
+    ],
+  },
+  {
+    path: "/dashboard",
+    element: <DashboardLayout />,
+    children: [
+      {
+        index: true,
+        element: <Dashboard />,
       },
     ],
   },
