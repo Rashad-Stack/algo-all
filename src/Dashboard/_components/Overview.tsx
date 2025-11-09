@@ -5,8 +5,8 @@ import { faker } from "@faker-js/faker";
 export default function Overview() {
   return (
     <section>
-      <div className="mt-[30px] flex flex-1 flex-col gap-4 p-4 pt-0">
-        <div className="grid gap-1.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
+      <div className="mt-[30px] flex flex-1 flex-col gap-4 p-4">
+        <div className="grid gap-1.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {overview.map((item, index) => (
             <div
               key={index}
