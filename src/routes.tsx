@@ -11,6 +11,7 @@ import Dashboard from "./pages/Dashboard";
 import DashboardLayout from "./pages/Dashboard/Layout";
 import Strategies from "./pages/Strategies";
 import CustomTab from "./pages/Strategies/_components/CustomTab";
+import DeployedTab from "./pages/Strategies/_components/DeployedTab";
 import PrebuildTab from "./pages/Strategies/_components/PrebuildTab";
 import PublicTab from "./pages/Strategies/_components/PublicTab";
 
@@ -66,7 +67,7 @@ export default [
         children: [
           { index: true, element: <PrebuildTab /> },
           { path: "custom", element: <CustomTab /> },
-          { path: "deployed", element: <div>Deployed Strategies Content</div> },
+          { path: "deployed", element: <DeployedTab /> },
           { path: "public", element: <PublicTab /> },
         ],
       },
