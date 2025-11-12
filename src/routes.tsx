@@ -1,7 +1,5 @@
 import Home from "@/pages/Home";
 import HomeLayout from "@/pages/Home/layout";
-import Dashboard from "./Dashboard";
-import DashboardLayout from "./Dashboard/Layout";
 import Auth from "./pages/auth";
 import ChoosePlatformForm from "./pages/auth/_components/ChoosePlatformForm";
 import ForgotPasswordForm from "./pages/auth/_components/ForgotPasswordForm";
@@ -9,6 +7,12 @@ import OtpForm from "./pages/auth/_components/OtpForm";
 import ResetPasswordForm from "./pages/auth/_components/ResetPasswordForm";
 import SigninForm from "./pages/auth/_components/SigninForm";
 import SignupForm from "./pages/auth/_components/SignupForm";
+import Dashboard from "./pages/Dashboard";
+import DashboardLayout from "./pages/Dashboard/Layout";
+import Strategies from "./pages/Strategies";
+import CustomTab from "./pages/Strategies/_components/CustomTab";
+import PrebuildTab from "./pages/Strategies/_components/PrebuildTab";
+import PublicTab from "./pages/Strategies/_components/PublicTab";
 
 export default [
   {
@@ -58,7 +62,13 @@ export default [
       },
       {
         path: "strategies",
-        element: <div>Strategies Page</div>,
+        element: <Strategies />,
+        children: [
+          { index: true, element: <PrebuildTab /> },
+          { path: "custom", element: <CustomTab /> },
+          { path: "deployed", element: <div>Deployed Strategies Content</div> },
+          { path: "public", element: <PublicTab /> },
+        ],
       },
       {
         path: "strategy-analyzer",
