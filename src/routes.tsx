@@ -1,5 +1,6 @@
 import Home from "@/pages/Home";
 import HomeLayout from "@/pages/Home/layout";
+import { Navigate } from "react-router";
 import Auth from "./pages/auth";
 import ChoosePlatformForm from "./pages/auth/_components/ChoosePlatformForm";
 import ForgotPasswordForm from "./pages/auth/_components/ForgotPasswordForm";
@@ -58,7 +59,11 @@ export default [
     element: <DashboardLayout />,
     children: [
       {
-        index: true,
+        path: "/dashboard",
+        element: <Navigate to="/dashboard/home" replace={true} />,
+      },
+      {
+        path: "home",
         element: <Dashboard />,
       },
       {

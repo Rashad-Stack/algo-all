@@ -59,7 +59,7 @@ const data = {
   navMain: [
     {
       title: "Dashboard",
-      url: "/dashboard",
+      url: "/dashboard/home",
       icon: "/icons/grid.svg",
     },
     {

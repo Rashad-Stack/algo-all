@@ -27,7 +27,7 @@ export function NavMain({
               key={item.title}
               to={item.url}
               className="no-underline"
-              end
+              // Remove 'end' prop to allow parent routes to stay active
             >
               {({ isActive }) => (
                 <SidebarMenuItem>

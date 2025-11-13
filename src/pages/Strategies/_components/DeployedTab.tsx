@@ -1,4 +1,5 @@
 import Icon from "@/components/Icon";
+import useModal from "@/components/Modal/useModal";
 import { Button } from "@/components/ui/button";
 import {
   Table,
@@ -13,11 +14,12 @@ import { cn } from "@/lib/utils";
 import { faker } from "@faker-js/faker";
 
 export default function DeployedTab() {
+  const { open } = useModal();
   return (
     <Table className="bg-card rounded-[7px] border-2">
       <TableCaption>A list of your recent invoices.</TableCaption>
       <TableHeader>
-        <TableRow>
+        <TableRow className="h-[49px]">
           <TableHead className="text-[15px] font-medium">
             Strategy Name
           </TableHead>
@@ -33,7 +35,7 @@ export default function DeployedTab() {
         {deployedStrategies.map((strategy, index) => (
           <TableRow
             key={strategy.id}
-            className={cn({
+            className={cn("h-[49px]", {
               "bg-primary/30 border-primary/30 border-2": index % 2 === 0,
             })}
           >
@@ -46,7 +48,15 @@ export default function DeployedTab() {
             <TableCell className="text-[15px] font-normal">
               <Button
                 variant={"link"}
-                className="font-inter text-primary cursor-pointer text-[15px] font-normal tracking-[0.45px] underline decoration-solid decoration-auto underline-offset-auto"
+                className="font-inter text-primary m-0 cursor-pointer p-0 text-[15px] font-normal tracking-[0.45px] underline decoration-solid decoration-auto underline-offset-auto"
+                onClick={() =>
+                  open([
+                    {
+                      modalId: "strategy-analyzer",
+                      openId: strategy.id.toString(),
+                    },
+                  ])
+                }
               >
                 <Icon
                   src="/icons/graph-up.svg"
