@@ -59,27 +59,27 @@ const data = {
   navMain: [
     {
       title: "Dashboard",
-      url: "/dashboard/home",
+      url: "/dashboard/home?path=dashboard",
       icon: "/icons/grid.svg",
     },
     {
       title: "My Strategies",
-      url: "/dashboard/strategies",
+      url: "/dashboard/strategies?path=my-strategies",
       icon: "/icons/graph.svg",
     },
     {
       title: "Strategy Analyzer",
-      url: "/dashboard/strategy-analyzer",
+      url: "/dashboard/strategy-analyzer?path=strategy-analyzer",
       icon: "/icons/analyzer.svg",
     },
     {
       title: "Strategy Builder",
-      url: "/dashboard/strategy-builder",
+      url: "/dashboard/strategy-builder?path=strategy-builder",
       icon: "/icons/builder.svg",
     },
     {
       title: "Performance",
-      url: "/dashboard/performance",
+      url: "/dashboard/performance?path=performance",
       icon: "/icons/performance.svg",
     },
   ],

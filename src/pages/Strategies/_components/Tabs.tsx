@@ -30,8 +30,11 @@ export default function Tabs() {
 }
 
 const tabs = [
-  { name: "Pre-Built", href: "/dashboard/strategies" },
-  { name: "Custom", href: "/dashboard/strategies/custom" },
-  { name: "Deployed", href: "/dashboard/strategies/deployed" },
-  { name: "Public", href: "/dashboard/strategies/public" },
+  { name: "Pre-Built", href: "/dashboard/strategies?path=my-strategies" },
+  { name: "Custom", href: "/dashboard/strategies/custom?path=my-strategies" },
+  {
+    name: "Deployed",
+    href: "/dashboard/strategies/deployed?path=my-strategies",
+  },
+  { name: "Public", href: "/dashboard/strategies/public?path=my-strategies" },
 ];
