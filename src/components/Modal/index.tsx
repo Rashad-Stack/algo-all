@@ -1,3 +1,4 @@
+import StrategyAnalyzerChart from "@/pages/Strategies/_components/StrategyAnalyzerChart";
 import useModal from "./useModal";
 
 export default function Modals() {
@@ -35,14 +36,7 @@ export default function Modals() {
         openId={strategyAnalyzerParams}
         className="sm:w-[65dvw] md:w-[55dvw] lg:w-[45dvw]"
       >
-        <div className="flex flex-col gap-4 p-6">
-          <h3 className="text-lg leading-6 font-medium text-gray-900 dark:text-gray-100">
-            Strategy Analyzer
-          </h3>
-          <p className="text-sm text-gray-500 dark:text-gray-400">
-            Detailed analysis of the selected strategy will be displayed here.
-          </p>
-        </div>
+        <StrategyAnalyzerChart />
       </Modal>
     </>
   );
