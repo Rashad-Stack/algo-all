@@ -11,6 +11,7 @@ import {
 
 import Icon from "@/components/Icon";
 import { faker } from "@faker-js/faker";
+import ExpiryDate from "./ExpiryDate";
 import TargetSlider from "./TargetSlider";
 
 export default function StrategyChart() {
@@ -180,6 +181,7 @@ export default function StrategyChart() {
       </div>
 
       <TargetSlider />
+      <ExpiryDate />
     </div>
   );
 }

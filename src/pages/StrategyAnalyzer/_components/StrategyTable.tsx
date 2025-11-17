@@ -14,6 +14,8 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
+import Limit from "./Limit";
+import Paginate from "./Paginate";
 
 interface DataTableProps<TData, TValue> {
   columns: ColumnDef<TData, TValue>[];
@@ -104,6 +106,11 @@ export default function StrategyTable<TData, TValue>({
             )}
           </TableBody>
         </Table>
+      </div>
+
+      <div className="mt-[25px] flex justify-between">
+        <Limit />
+        <Paginate />
       </div>
     </div>
   );
