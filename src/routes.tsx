@@ -15,6 +15,7 @@ import CustomTab from "./pages/Strategies/_components/CustomTab";
 import DeployedTab from "./pages/Strategies/_components/DeployedTab";
 import PrebuildTab from "./pages/Strategies/_components/PrebuildTab";
 import PublicTab from "./pages/Strategies/_components/PublicTab";
+import StrategyAnalyzer from "./pages/StrategyAnalyzer";
 
 export default [
   {
@@ -78,7 +79,7 @@ export default [
       },
       {
         path: "strategy-analyzer",
-        element: <div>Strategy Analyzer Page</div>,
+        element: <StrategyAnalyzer />,
       },
       {
         path: "strategy-builder",
