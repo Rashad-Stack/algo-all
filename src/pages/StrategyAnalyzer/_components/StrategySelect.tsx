@@ -12,7 +12,7 @@ import Layout from "./Layout";
 export default function StrategySelect() {
   const { open, getParams } = useModal();
 
-  const strategy = getParams("strategy") || "iron-condor";
+  const strategy = getParams("strategy") || "";
 
   const handleSelectStrategy = (value: string) => {
     open([
@@ -32,7 +32,7 @@ export default function StrategySelect() {
 
         <Select value={strategy} onValueChange={handleSelectStrategy}>
           <SelectTrigger className="w-full cursor-pointer rounded-[6px] text-sm leading-[22px] font-normal">
-            <SelectValue placeholder="Select Strategy" />
+            <SelectValue placeholder="Select a Strategy" />
           </SelectTrigger>
           <SelectContent className="bg-card">
             <SelectItem value="iron-condor" className="cursor-pointer">
