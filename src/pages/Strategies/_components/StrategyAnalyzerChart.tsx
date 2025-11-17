@@ -1,3 +1,4 @@
+import { faker } from "@faker-js/faker";
 import {
   Area,
   AreaChart,
@@ -8,34 +9,6 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-
-const data = [
-  { strike: 20900, profit: -130, profitPositive: 0, profitNegative: -130 },
-  { strike: 21000, profit: -130, profitPositive: 0, profitNegative: -130 },
-  { strike: 21100, profit: -130, profitPositive: 0, profitNegative: -130 },
-  { strike: 21200, profit: -130, profitPositive: 0, profitNegative: -130 },
-  { strike: 21300, profit: -130, profitPositive: 0, profitNegative: -130 },
-  { strike: 21400, profit: -130, profitPositive: 0, profitNegative: -130 },
-  { strike: 21500, profit: -130, profitPositive: 0, profitNegative: -130 },
-  { strike: 21600, profit: -130, profitPositive: 0, profitNegative: -130 },
-  { strike: 21700, profit: -130, profitPositive: 0, profitNegative: -130 },
-  { strike: 21800, profit: -130, profitPositive: 0, profitNegative: -130 },
-  { strike: 21900, profit: -130, profitPositive: 0, profitNegative: -130 },
-  { strike: 21950, profit: -80, profitPositive: 0, profitNegative: -80 },
-  { strike: 22000, profit: 0, profitPositive: 0, profitNegative: 0 },
-  { strike: 22050, profit: 80, profitPositive: 80, profitNegative: 0 },
-  { strike: 22100, profit: 180, profitPositive: 180, profitNegative: 0 },
-  { strike: 22200, profit: 280, profitPositive: 280, profitNegative: 0 },
-  { strike: 22300, profit: 330, profitPositive: 330, profitNegative: 0 },
-  { strike: 22400, profit: 330, profitPositive: 330, profitNegative: 0 },
-  { strike: 22500, profit: 330, profitPositive: 330, profitNegative: 0 },
-  { strike: 22600, profit: 330, profitPositive: 330, profitNegative: 0 },
-  { strike: 22700, profit: 330, profitPositive: 330, profitNegative: 0 },
-  { strike: 22800, profit: 330, profitPositive: 330, profitNegative: 0 },
-  { strike: 22900, profit: 330, profitPositive: 330, profitNegative: 0 },
-  { strike: 23000, profit: 330, profitPositive: 330, profitNegative: 0 },
-  { strike: 23100, profit: 330, profitPositive: 330, profitNegative: 0 },
-];
 
 export default function StrategyAnalyzerChart() {
   return (
@@ -199,3 +172,37 @@ export default function StrategyAnalyzerChart() {
     </div>
   );
 }
+
+const strikes: number[] = (() => {
+  const arr: number[] = [];
+  for (let s = 20900; s <= 21900; s += 100) arr.push(s);
+  arr.push(21950);
+  arr.push(22000);
+  arr.push(22050);
+  for (let s = 22100; s <= 23100; s += 100) arr.push(s);
+  return arr;
+})();
+
+const data = strikes.map((strike) => {
+  let profit: number;
+
+  if (strike <= 21900) {
+    // mostly constant small loss around -130 with slight randomness
+    profit = -130 + faker.number.int({ min: -10, max: 10 });
+  } else if (strike === 21950) {
+    profit = -80 + faker.number.int({ min: -10, max: 10 });
+  } else if (strike === 22000) {
+    profit = 0;
+  } else if (strike === 22050) {
+    profit = 80 + faker.number.int({ min: -15, max: 15 });
+  } else {
+    // ramp up after 22100, cap at ~330
+    const base = 180 + Math.round(((strike - 22100) / 100) * 100);
+    profit = Math.min(330, base + faker.number.int({ min: -20, max: 20 }));
+  }
+
+  const profitPositive = profit > 0 ? profit : 0;
+  const profitNegative = profit < 0 ? profit : 0;
+
+  return { strike, profit, profitPositive, profitNegative };
+});
