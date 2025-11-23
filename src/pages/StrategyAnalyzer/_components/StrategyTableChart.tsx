@@ -1,4 +1,5 @@
 import { columns, strategies } from "./columns";
+import Greeks from "./Greeks";
 import Layout from "./Layout";
 import StandardDeviation from "./StandardDeviation";
 import StrategyChart from "./StrategyChart";
@@ -10,6 +11,7 @@ export default function StrategyTableChart() {
       <div className="w-fit">
         <StrategyTable columns={columns} data={strategies} />
         <StandardDeviation />
+        <Greeks />
       </div>
       <StrategyChart />
     </Layout>

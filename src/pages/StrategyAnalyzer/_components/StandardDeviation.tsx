@@ -2,7 +2,7 @@ export default function StandardDeviation() {
   return (
     <div className="bg-card mt-1.5 flex items-center gap-7 rounded-[7px] p-4">
       <div className="flex-1">
-        <h2 className="text-base leading-normal font-normal">
+        <h2 className="text-base leading-normal font-semibold">
           Standard Deviation
         </h2>
 
