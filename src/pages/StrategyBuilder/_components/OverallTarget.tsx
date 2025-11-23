@@ -10,7 +10,7 @@ import {
 
 export default function OverallTarget() {
   return (
-    <div>
+    <div className="flex-1">
       <div className="flex gap-[11.01px]">
         <Checkbox
           id="target"
@@ -23,9 +23,10 @@ export default function OverallTarget() {
           Overall Target
         </Label>
       </div>
-      <div className="mt-1.5 flex items-center gap-[6.44px]">
+
+      <div className="mt-[18px] flex items-center gap-[6.44px]">
         <Select defaultValue="1">
-          <SelectTrigger className="border-border w-fit rounded-[3px] border-2 bg-[#D3D3D3]">
+          <SelectTrigger className="border-border w-full rounded-[3px] border-2 bg-[#D3D3D3]">
             <SelectValue placeholder="Select hour" />
           </SelectTrigger>
           <SelectContent>
@@ -42,7 +43,7 @@ export default function OverallTarget() {
         </Select>
 
         <Select defaultValue="1">
-          <SelectTrigger className="border-border w-fit rounded-[3px] border-2 bg-[#D3D3D3]">
+          <SelectTrigger className="border-border w-full rounded-[3px] border-2 bg-[#D3D3D3]">
             <SelectValue placeholder="Select hour" />
           </SelectTrigger>
           <SelectContent>
