@@ -103,7 +103,7 @@ export default function ExpiryDate() {
             variant={"link"}
             className="text-primary rounded-sm text-sm leading-[22px] font-normal no-underline"
           >
-            Set Time
+            Reset
           </Button>
         </div>
       </div>
