@@ -4,6 +4,7 @@ import CheckCondition from "./CheckCondition";
 import EndTime from "./EndTime";
 import Expiry from "./Expiry";
 import Immediate from "./Immediate";
+import OverallTarget from "./OverallTarget";
 import StartTime from "./StartTime";
 import StrategyFeature from "./StrategyFeature";
 import Type from "./Type";
@@ -32,7 +33,13 @@ export default function TimeAndMTMSettings() {
             <BeforeExpiryEndDate />
           </div>
         </div>
-        <div className="bg-card col-span-5 rounded-xl border-2"></div>
+        <div className="bg-card col-span-5 rounded-xl border-2 p-7">
+          <h3 className="text-symbol-xs font-medium">Overall MTM Settings</h3>
+
+          <div>
+            <OverallTarget />
+          </div>
+        </div>
       </div>
     </section>
   );
