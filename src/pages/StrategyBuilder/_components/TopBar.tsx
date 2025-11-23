@@ -12,7 +12,7 @@ export default function TopBar() {
           Create your new custom strategy
         </h4>
 
-        <div className="bg-card flex rounded-xl border-2">
+        <div className="bg-card mt-[22px] flex rounded-xl border-2">
           <StrategyName />
           <StrategyDescription />
           <OrderType />
