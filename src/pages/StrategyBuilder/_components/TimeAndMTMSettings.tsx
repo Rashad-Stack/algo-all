@@ -1,8 +1,12 @@
+import BeforeExpiryEndDate from "./BeforeExpiryEndDate";
+import BeforeExpiryStartDate from "./BeforeExpiryStartDate";
 import CheckCondition from "./CheckCondition";
 import EndTime from "./EndTime";
+import Expiry from "./Expiry";
 import Immediate from "./Immediate";
 import StartTime from "./StartTime";
 import StrategyFeature from "./StrategyFeature";
+import Type from "./Type";
 
 export default function TimeAndMTMSettings() {
   return (
@@ -19,6 +23,13 @@ export default function TimeAndMTMSettings() {
             <StartTime />
             <EndTime />
             <CheckCondition />
+          </div>
+
+          <div className="mt-[24.83px] grid grid-cols-2 gap-[31px]">
+            <Expiry />
+            <Type />
+            <BeforeExpiryStartDate />
+            <BeforeExpiryEndDate />
           </div>
         </div>
         <div className="bg-card col-span-5 rounded-xl border-2"></div>
