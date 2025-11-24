@@ -15,10 +15,14 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
+import BeforeExpiryEndDate from "./_components/BeforeExpiryEndDate";
+import BeforeExpiryStartDate from "./_components/BeforeExpiryStartDate";
 import CheckCondition from "./_components/CheckCondition";
+import Expiry from "./_components/Expiry";
 import OrderType from "./_components/OrderType";
 import StartTime from "./_components/StartTime";
 import StrategyFeature from "./_components/StrategyFeature";
+import Type from "./_components/Type";
 import useStrategyBuilder from "./_components/use-strategy-builder";
 
 export default function StrategyBuilder() {
@@ -274,17 +278,72 @@ export default function StrategyBuilder() {
                       </FormItem>
                     )}
                   />
-
-                  {/* <StartTime />
-                      <EndTime />
-                      <CheckCondition /> */}
                 </div>
 
                 <div className="mt-[24.83px] grid grid-cols-2 gap-[31px]">
-                  {/* <Expiry />
-                      <Type />
-                      <BeforeExpiryStartDate />
-                      <BeforeExpiryEndDate /> */}
+                  <FormField
+                    control={form.control}
+                    name="expiry"
+                    render={({ field }) => (
+                      <FormItem className="flex-1 space-y-1.5">
+                        <FormLabel className="text-[10px] leading-normal font-medium text-[#6C6C6C]">
+                          Expiry
+                        </FormLabel>
+                        <FormControl>
+                          <Expiry field={field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name="type"
+                    render={({ field }) => (
+                      <FormItem className="flex-1 space-y-1.5">
+                        <FormLabel className="text-[10px] leading-normal font-medium text-[#6C6C6C]">
+                          Type
+                        </FormLabel>
+                        <FormControl>
+                          <Type field={field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name="beforeExpiryStartDate"
+                    render={({ field }) => (
+                      <FormItem className="flex-1 space-y-1.5">
+                        <FormLabel className="text-[10px] leading-normal font-medium text-[#6C6C6C]">
+                          Day Before Expiry (Start Date)
+                        </FormLabel>
+                        <FormControl>
+                          <BeforeExpiryStartDate field={field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name="beforeExpiryEndDate"
+                    render={({ field }) => (
+                      <FormItem className="flex-1 space-y-1.5">
+                        <FormLabel className="text-[10px] leading-normal font-medium text-[#6C6C6C]">
+                          Day Before Expiry (End Date)
+                        </FormLabel>
+                        <FormControl>
+                          <BeforeExpiryEndDate field={field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
                 </div>
               </div>
               <div className="bg-card col-span-5 rounded-xl border-2 p-7">
