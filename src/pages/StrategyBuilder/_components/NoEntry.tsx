@@ -10,7 +10,7 @@ import {
 
 export default function NoEntry() {
   return (
-    <div>
+    <div className="col-span-2">
       <div className="flex gap-[11.01px]">
         <Checkbox
           id="target"
@@ -20,7 +20,7 @@ export default function NoEntry() {
           htmlFor="target"
           className="cursor-pointer text-[10px] leading-normal font-medium text-[#6C6C6C]"
         >
-          Overall stoploss
+          No Re-Entry/ Execute/ Journey After
         </Label>
       </div>
 
