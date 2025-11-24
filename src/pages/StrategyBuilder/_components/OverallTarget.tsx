@@ -31,6 +31,7 @@ export default function OverallTarget({ field }: OverallTargetProps) {
   return (
     <div className="flex items-center gap-[6.44px]">
       <Select
+        {...field}
         value={time.hours}
         onValueChange={(value) => handleChange("hours", value)}
       >

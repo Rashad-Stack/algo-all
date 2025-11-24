@@ -20,7 +20,9 @@ import BeforeExpiryEndDate from "./_components/BeforeExpiryEndDate";
 import BeforeExpiryStartDate from "./_components/BeforeExpiryStartDate";
 import CheckCondition from "./_components/CheckCondition";
 import Expiry from "./_components/Expiry";
+import NoEntry from "./_components/NoEntry";
 import OrderType from "./_components/OrderType";
+import OverallStopLoss from "./_components/OverallStopLoss";
 import OverallTarget from "./_components/OverallTarget";
 import SLReEntry from "./_components/SLReEntry";
 import StartTime from "./_components/StartTime";
@@ -425,17 +427,56 @@ export default function StrategyBuilder() {
                       </FormItem>
                     )}
                   />
-                  {/* <OverallTarget />
-                      <TargetReEntry />
-                      <SLReEntry /> */}
                 </div>
 
                 <div className="mt-[35px] grid grid-cols-3 items-center gap-[25px]">
-                  {/* <OverallStopLoss /> */}
+                  <FormField
+                    control={form.control}
+                    name="overallStopLoss"
+                    render={({ field }) => (
+                      <FormItem className="flex-1 space-y-1.5">
+                        <div className="flex gap-[11.01px]">
+                          <Checkbox
+                            id="target"
+                            className="border-primary cursor-pointer border-2"
+                          />
+
+                          <FormLabel className="text-[10px] leading-normal font-medium text-[#6C6C6C]">
+                            Overall stoploss
+                          </FormLabel>
+                        </div>
+                        <FormControl>
+                          <OverallStopLoss field={field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
                 </div>
 
                 <div className="mt-[35px] grid grid-cols-3 items-center gap-[25px]">
-                  {/* <NoEntry /> */}
+                  <FormField
+                    control={form.control}
+                    name="noEntry"
+                    render={({ field }) => (
+                      <FormItem className="flex-1 space-y-1.5">
+                        <div className="flex gap-[11.01px]">
+                          <Checkbox
+                            id="target"
+                            className="border-primary cursor-pointer border-2"
+                          />
+
+                          <FormLabel className="text-[10px] leading-normal font-medium text-[#6C6C6C]">
+                            No Entry
+                          </FormLabel>
+                        </div>
+                        <FormControl>
+                          <NoEntry field={field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
                 </div>
               </div>
             </div>

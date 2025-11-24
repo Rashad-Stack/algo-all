@@ -1,5 +1,3 @@
-import { Checkbox } from "@/components/ui/checkbox";
-import { Label } from "@/components/ui/label";
 import {
   Select,
   SelectContent,
@@ -7,58 +5,68 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { useState } from "react";
+import type { ControllerRenderProps } from "react-hook-form";
+import type { StrategyBuilderFormData } from "./use-strategy-builder";
 
-export default function OverallStopLoss() {
+interface OverallStopLossProps {
+  field: ControllerRenderProps<StrategyBuilderFormData, "overallStopLoss">;
+}
+
+export default function OverallStopLoss({ field }: OverallStopLossProps) {
+  const [time, setTime] = useState({
+    hours: "01",
+    minutes: "01",
+  });
+
+  const handleChange = (fieldName: string, value: string) => {
+    setTime((prev) => {
+      const updated = { ...prev, [fieldName]: value };
+      const timeString = `${updated.hours}:${updated.minutes}`;
+      field.onChange(timeString);
+      return updated;
+    });
+  };
+
   return (
-    <div>
-      <div className="flex gap-[11.01px]">
-        <Checkbox
-          id="target"
-          className="border-primary cursor-pointer border-2"
-        />
-        <Label
-          htmlFor="target"
-          className="cursor-pointer text-[10px] leading-normal font-medium text-[#6C6C6C]"
-        >
-          Overall stoploss
-        </Label>
-      </div>
+    <div className="flex items-center gap-[6.44px]">
+      <Select
+        {...field}
+        value={time.hours}
+        onValueChange={(value) => handleChange("hours", value)}
+      >
+        <SelectTrigger className="border-border w-full rounded-[3px] border-2 bg-[#D3D3D3]">
+          <SelectValue placeholder="Select hour" />
+        </SelectTrigger>
+        <SelectContent>
+          {hours.map((hour) => (
+            <SelectItem
+              key={hour}
+              value={hour.toString().padStart(2, "0")}
+              className="cursor-pointer"
+            >
+              {hour.toString().padStart(2, "0")}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
 
-      <div className="mt-[18px] flex items-center gap-[6.44px]">
-        <Select defaultValue="1">
-          <SelectTrigger className="border-border w-full rounded-[3px] border-2 bg-[#D3D3D3]">
-            <SelectValue placeholder="Select hour" />
-          </SelectTrigger>
-          <SelectContent>
-            {hours.map((hour) => (
-              <SelectItem
-                key={hour}
-                value={hour.toString()}
-                className="cursor-pointer"
-              >
-                {hour}:00
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-
-        <Select defaultValue="1">
-          <SelectTrigger className="border-border w-full rounded-[3px] border-2 bg-[#D3D3D3]">
-            <SelectValue placeholder="Select hour" />
-          </SelectTrigger>
-          <SelectContent>
-            {minutes.map((minute) => (
-              <SelectItem
-                key={minute}
-                value={minute.toString()}
-                className="cursor-pointer"
-              >
-                {minute}:00
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
+      <Select defaultValue="1">
+        <SelectTrigger className="border-border w-full rounded-[3px] border-2 bg-[#D3D3D3]">
+          <SelectValue placeholder="Select hour" />
+        </SelectTrigger>
+        <SelectContent>
+          {minutes.map((minute) => (
+            <SelectItem
+              key={minute}
+              value={minute.toString().padStart(2, "0")}
+              className="cursor-pointer"
+            >
+              {minute.toString().padStart(2, "0")}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
     </div>
   );
 }

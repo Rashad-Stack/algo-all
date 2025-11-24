@@ -13,8 +13,6 @@ interface TargetReEntryProps {
 }
 
 export default function TargetReEntry({ field }: TargetReEntryProps) {
-  console.log("🚀 ~ TargetReEntry.tsx:17 ~ TargetReEntry ~ field:", field);
-
   return (
     <div className="flex items-center gap-[6.44px]">
       <Select
