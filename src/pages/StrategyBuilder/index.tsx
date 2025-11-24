@@ -1,3 +1,4 @@
+import { Checkbox } from "@/components/ui/checkbox";
 import {
   Form,
   FormControl,
@@ -20,8 +21,11 @@ import BeforeExpiryStartDate from "./_components/BeforeExpiryStartDate";
 import CheckCondition from "./_components/CheckCondition";
 import Expiry from "./_components/Expiry";
 import OrderType from "./_components/OrderType";
+import OverallTarget from "./_components/OverallTarget";
+import SLReEntry from "./_components/SLReEntry";
 import StartTime from "./_components/StartTime";
 import StrategyFeature from "./_components/StrategyFeature";
+import TargetReEntry from "./_components/TargetReEntry";
 import Type from "./_components/Type";
 import useStrategyBuilder from "./_components/use-strategy-builder";
 
@@ -352,6 +356,75 @@ export default function StrategyBuilder() {
                 </h3>
 
                 <div className="mt-[35px] grid grid-cols-3 items-center gap-[25px]">
+                  <FormField
+                    control={form.control}
+                    name="overallTarget"
+                    render={({ field }) => (
+                      <FormItem className="flex-1 space-y-1.5">
+                        <div className="flex gap-[11.01px]">
+                          <Checkbox
+                            id="target"
+                            className="border-primary cursor-pointer border-2"
+                          />
+
+                          <FormLabel className="text-[10px] leading-normal font-medium text-[#6C6C6C]">
+                            Overall Target
+                          </FormLabel>
+                        </div>
+
+                        <FormControl>
+                          <OverallTarget field={field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name="targetReEntry"
+                    render={({ field }) => (
+                      <FormItem className="flex-1 space-y-1.5">
+                        <div className="flex gap-[11.01px]">
+                          <Checkbox
+                            id="target"
+                            className="border-primary cursor-pointer border-2"
+                          />
+
+                          <FormLabel className="text-[10px] leading-normal font-medium text-[#6C6C6C]">
+                            Target Re-entry
+                          </FormLabel>
+                        </div>
+                        <FormControl>
+                          <TargetReEntry field={field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name="slReEntry"
+                    render={({ field }) => (
+                      <FormItem className="flex-1 space-y-1.5">
+                        <div className="flex gap-[11.01px]">
+                          <Checkbox
+                            id="target"
+                            className="border-primary cursor-pointer border-2"
+                          />
+
+                          <FormLabel className="text-[10px] leading-normal font-medium text-[#6C6C6C]">
+                            SL Re-entry
+                          </FormLabel>
+                        </div>
+                        <FormControl>
+                          <SLReEntry field={field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
                   {/* <OverallTarget />
                       <TargetReEntry />
                       <SLReEntry /> */}

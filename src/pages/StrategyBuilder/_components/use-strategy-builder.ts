@@ -18,15 +18,17 @@ const formSchema = z.object({
   endTime: z.string(),
   checkConditionTime: z.string(),
   expiry: z.string(),
-  type: z.string().optional(),
-  beforeExpiryStartDate: z.string().optional(),
-  beforeExpiryEndDate: z.string().optional(),
+  type: z.string(),
+  beforeExpiryStartDate: z.string(),
+  beforeExpiryEndDate: z.string(),
   overallTarget: z
     .number()
     .min(0, "Overall target must be at least 0")
     .optional(),
-  targetReEntry: z.boolean().optional(),
-  slReEntry: z.boolean().optional(),
+  targetReEntry: z.string().min(1, "Target re-entry time is required"),
+  slReEntry: z.enum(["AM", "PM"], {
+    message: "Please select a valid order type",
+  }),
   overallStopLoss: z
     .number()
     .min(0, "Overall stop loss must be at least 0")
@@ -57,8 +59,8 @@ export default function useStrategyBuilder() {
       beforeExpiryStartDate: "",
       beforeExpiryEndDate: "",
       overallTarget: undefined,
-      targetReEntry: false,
-      slReEntry: false,
+      targetReEntry: "1",
+      slReEntry: "AM",
       overallStopLoss: undefined,
       noEntry: false,
     },
