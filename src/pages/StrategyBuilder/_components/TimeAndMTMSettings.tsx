@@ -4,6 +4,8 @@ import CheckCondition from "./CheckCondition";
 import EndTime from "./EndTime";
 import Expiry from "./Expiry";
 import Immediate from "./Immediate";
+import NoEntry from "./NoEntry";
+import OverallStopLoss from "./OverallStopLoss";
 import OverallTarget from "./OverallTarget";
 import SLReEntry from "./SLReEntry";
 import StartTime from "./StartTime";
@@ -38,10 +40,18 @@ export default function TimeAndMTMSettings() {
         <div className="bg-card col-span-5 rounded-xl border-2 p-7">
           <h3 className="text-symbol-xs font-medium">Overall MTM Settings</h3>
 
-          <div className="mt-[35px] flex items-center justify-between gap-[25px]">
+          <div className="mt-[35px] grid grid-cols-3 items-center gap-[25px]">
             <OverallTarget />
             <TargetReEntry />
             <SLReEntry />
+          </div>
+
+          <div className="mt-[35px] grid grid-cols-3 items-center gap-[25px]">
+            <OverallStopLoss />
+          </div>
+
+          <div className="mt-[35px] grid grid-cols-3 items-center gap-[25px]">
+            <NoEntry />
           </div>
         </div>
       </div>

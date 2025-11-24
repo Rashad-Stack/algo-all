@@ -10,7 +10,7 @@ import {
 
 export default function SLReEntry() {
   return (
-    <div className="flex-1">
+    <div>
       <div className="flex gap-[11.01px]">
         <Checkbox
           id="target"
