@@ -10,7 +10,10 @@ import type { ControllerRenderProps } from "react-hook-form";
 import type { StrategyBuilderFormData } from "./use-strategy-builder";
 
 interface StartTimeProps {
-  field: ControllerRenderProps<StrategyBuilderFormData, "startTime">;
+  field: ControllerRenderProps<
+    StrategyBuilderFormData,
+    "startTime" | "endTime"
+  >;
 }
 
 export default function StartTime({ field }: StartTimeProps) {
@@ -19,8 +22,6 @@ export default function StartTime({ field }: StartTimeProps) {
     minutes: "01",
     meridiem: "AM",
   });
-
-  console.log("🚀 ~ StartTime.tsx:17 ~ StartTime ~ startTime:", startTime);
 
   const handleChange = (fieldName: string, value: string) => {
     setStartTime((prev) => {
@@ -32,7 +33,7 @@ export default function StartTime({ field }: StartTimeProps) {
   };
 
   return (
-    <div className="mt-1.5 flex items-center gap-[6.44px]">
+    <div className="flex items-center gap-[6.44px]">
       <Select
         value={startTime.hours}
         onValueChange={(value) => handleChange("hours", value)}

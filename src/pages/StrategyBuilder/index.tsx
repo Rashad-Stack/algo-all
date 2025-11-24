@@ -15,6 +15,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
+import CheckCondition from "./_components/CheckCondition";
 import OrderType from "./_components/OrderType";
 import StartTime from "./_components/StartTime";
 import StrategyFeature from "./_components/StrategyFeature";
@@ -230,12 +231,44 @@ export default function StrategyBuilder() {
                     control={form.control}
                     name="startTime"
                     render={({ field }) => (
-                      <FormItem className="flex flex-1 items-center gap-2 space-y-[7.05px]">
+                      <FormItem className="flex-1 space-y-1.5">
                         <FormLabel className="text-[10px] leading-normal font-medium text-[#6C6C6C]">
                           Start Time
                         </FormLabel>
                         <FormControl>
                           <StartTime field={field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name="endTime"
+                    render={({ field }) => (
+                      <FormItem className="flex-1 space-y-1.5">
+                        <FormLabel className="text-[10px] leading-normal font-medium text-[#6C6C6C]">
+                          End Time
+                        </FormLabel>
+                        <FormControl>
+                          <StartTime field={field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name="checkConditionTime"
+                    render={({ field }) => (
+                      <FormItem className="flex-1 space-y-1.5">
+                        <FormLabel className="text-[10px] leading-normal font-medium text-[#6C6C6C]">
+                          Check condition next day after (Time)
+                        </FormLabel>
+                        <FormControl>
+                          <CheckCondition field={field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>

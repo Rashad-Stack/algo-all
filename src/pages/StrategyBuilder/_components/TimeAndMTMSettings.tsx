@@ -1,13 +1,10 @@
 import BeforeExpiryEndDate from "./BeforeExpiryEndDate";
 import BeforeExpiryStartDate from "./BeforeExpiryStartDate";
-import CheckCondition from "./CheckCondition";
-import EndTime from "./EndTime";
 import Expiry from "./Expiry";
 import NoEntry from "./NoEntry";
 import OverallStopLoss from "./OverallStopLoss";
 import OverallTarget from "./OverallTarget";
 import SLReEntry from "./SLReEntry";
-import StartTime from "./StartTime";
 import TargetReEntry from "./TargetReEntry";
 import Type from "./Type";
 
@@ -19,11 +16,7 @@ export default function TimeAndMTMSettings() {
           <h3 className="text-symbol-xs font-medium">Time Settings</h3>
           <div className="mt-[35px] flex items-end gap-[38.29px]"></div>
 
-          <div className="mt-[25px] flex justify-between">
-            <StartTime />
-            <EndTime />
-            <CheckCondition />
-          </div>
+          <div className="mt-[25px] flex justify-between"></div>
 
           <div className="mt-[24.83px] grid grid-cols-2 gap-[31px]">
             <Expiry />
