@@ -10,7 +10,7 @@ const formSchema = z.object({
   }),
   instruments: z.string().min(1, "Instruments are required"),
   underlying: z.string().min(1, "Underlying is required"),
-  strategyFeature: z.enum(["intraday", "positional"], {
+  strategyFeature: z.enum(["INTRADAY", "POSITIONAL"], {
     message: "Please select a valid strategy feature",
   }),
   Immediate: z.boolean(),
@@ -34,9 +34,12 @@ const formSchema = z.object({
   noEntry: z.boolean().optional(),
 });
 
+// Export the inferred type
+export type StrategyBuilderFormData = z.infer<typeof formSchema>;
+
 export default function useStrategyBuilder() {
   // 1. Define your form.
-  const form = useForm<z.infer<typeof formSchema>>({
+  const form = useForm<StrategyBuilderFormData>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       strategyName: "",
@@ -44,7 +47,7 @@ export default function useStrategyBuilder() {
       orderType: "MIS",
       instruments: "",
       underlying: "",
-      strategyFeature: "intraday",
+      strategyFeature: "INTRADAY",
       Immediate: false,
       startTime: "",
       endTime: "",
@@ -62,9 +65,8 @@ export default function useStrategyBuilder() {
   });
 
   // 2. Define a submit handler.
-  function onSubmit(values: z.infer<typeof formSchema>) {
+  function onSubmit(values: StrategyBuilderFormData) {
     // Do something with the form values.
-    // ✅ This will be type-safe and validated.
     console.log(values);
   }
 

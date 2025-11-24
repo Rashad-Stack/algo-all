@@ -14,8 +14,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
 import OrderType from "./_components/OrderType";
-import TimeAndMTMSettings from "./_components/TimeAndMTMSettings";
+import StartTime from "./_components/StartTime";
+import StrategyFeature from "./_components/StrategyFeature";
 import useStrategyBuilder from "./_components/use-strategy-builder";
 
 export default function StrategyBuilder() {
@@ -179,7 +181,100 @@ export default function StrategyBuilder() {
               </div>
             </div>
           </section>
-          <TimeAndMTMSettings />
+
+          {/* <TimeAndMTMSettings /> */}
+          <section>
+            <div className="mt-1.5 grid grid-cols-12 gap-1.5 px-5">
+              <div className="bg-card col-span-7 rounded-xl border-2 p-7">
+                <h3 className="text-symbol-xs font-medium">Time Settings</h3>
+                <div className="mt-[35px] flex items-end gap-[38.29px]">
+                  <FormField
+                    control={form.control}
+                    name="strategyFeature"
+                    render={({ field }) => (
+                      <FormItem className="flex-1 space-y-[7.05px]">
+                        <FormLabel className="text-[10px] leading-normal font-medium text-[#6C6C6C]">
+                          Strategy Feature
+                        </FormLabel>
+                        <FormControl>
+                          <StrategyFeature field={field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name="Immediate"
+                    render={({ field }) => (
+                      <FormItem className="flex flex-1 items-center gap-2 space-y-[7.05px]">
+                        <FormLabel className="text-[10px] leading-normal font-medium text-[#6C6C6C]">
+                          Immediate
+                        </FormLabel>
+                        <FormControl>
+                          <Switch
+                            checked={field.value}
+                            onCheckedChange={field.onChange}
+                            className="h-3 w-7 cursor-pointer"
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
+                <div className="mt-[25px] flex justify-between">
+                  <FormField
+                    control={form.control}
+                    name="startTime"
+                    render={({ field }) => (
+                      <FormItem className="flex flex-1 items-center gap-2 space-y-[7.05px]">
+                        <FormLabel className="text-[10px] leading-normal font-medium text-[#6C6C6C]">
+                          Start Time
+                        </FormLabel>
+                        <FormControl>
+                          <StartTime field={field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  {/* <StartTime />
+                      <EndTime />
+                      <CheckCondition /> */}
+                </div>
+
+                <div className="mt-[24.83px] grid grid-cols-2 gap-[31px]">
+                  {/* <Expiry />
+                      <Type />
+                      <BeforeExpiryStartDate />
+                      <BeforeExpiryEndDate /> */}
+                </div>
+              </div>
+              <div className="bg-card col-span-5 rounded-xl border-2 p-7">
+                <h3 className="text-symbol-xs font-medium">
+                  Overall MTM Settings
+                </h3>
+
+                <div className="mt-[35px] grid grid-cols-3 items-center gap-[25px]">
+                  {/* <OverallTarget />
+                      <TargetReEntry />
+                      <SLReEntry /> */}
+                </div>
+
+                <div className="mt-[35px] grid grid-cols-3 items-center gap-[25px]">
+                  {/* <OverallStopLoss /> */}
+                </div>
+
+                <div className="mt-[35px] grid grid-cols-3 items-center gap-[25px]">
+                  {/* <NoEntry /> */}
+                </div>
+              </div>
+            </div>
+          </section>
         </form>
       </Form>{" "}
     </main>
