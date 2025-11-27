@@ -19,6 +19,7 @@ export default function StrategyBuilder() {
             append={append}
             remove={remove}
           />
+          {/* <Legs form={form} /> */}
         </form>
       </Form>{" "}
     </main>
