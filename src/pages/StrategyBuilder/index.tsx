@@ -5,7 +5,7 @@ import TopBar from "./_components/TopBar";
 import useStrategyBuilder from "./_components/use-strategy-builder";
 
 export default function StrategyBuilder() {
-  const { form, onSubmit } = useStrategyBuilder();
+  const { form, onSubmit, fields, append, remove } = useStrategyBuilder();
 
   return (
     <main>
@@ -13,7 +13,12 @@ export default function StrategyBuilder() {
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
           <TopBar form={form} />
           <TimeAndMTMSettings form={form} />
-          <ConfigureLeg form={form} />
+          <ConfigureLeg
+            form={form}
+            fields={fields}
+            append={append}
+            remove={remove}
+          />
         </form>
       </Form>{" "}
     </main>

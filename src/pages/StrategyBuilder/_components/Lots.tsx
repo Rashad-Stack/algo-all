@@ -1,12 +1,16 @@
 import Icon from "@/components/Icon";
 import { useState } from "react";
+import type { ControllerRenderProps } from "react-hook-form";
+import type { StrategyBuilderFormData } from "./use-strategy-builder";
 
-type LotsTypeField = {
-  value: number;
-  onChange: (value: number) => void;
-};
+interface LotsProps {
+  field: ControllerRenderProps<
+    StrategyBuilderFormData,
+    `configureLeg.${number}.lots`
+  >;
+}
 
-export default function Lots({ field }: { field: LotsTypeField }) {
+export default function Lots({ field }: { field: LotsProps["field"] }) {
   const [lots, setLots] = useState<number>(
     field.value ? Number(field.value) : 22000,
   );

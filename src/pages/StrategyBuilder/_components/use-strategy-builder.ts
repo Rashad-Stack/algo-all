@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
+import { useFieldArray, useForm } from "react-hook-form";
 import { z } from "zod";
 
 const formSchema = z.object({
@@ -34,16 +34,23 @@ const formSchema = z.object({
     .min(0, "Overall stop loss must be at least 0")
     .optional(),
   noEntry: z.boolean().optional(),
-  segments: z.enum(["OPT", "FUT"], {
-    message: "Please select a valid segment",
-  }),
-  positions: z.enum(["BUY", "SELL"], {
-    message: "Please select a valid position",
-  }),
-  optionType: z.enum(["CE", "PE"], {
-    message: "Please select a valid option type",
-  }),
-  lots: z.number().min(1, "Lots must be at least 1"),
+  configureLeg: z.array(
+    z.object({
+      segments: z.enum(["OPT", "FUT"], {
+        message: "Please select a valid segment",
+      }),
+      positions: z.enum(["BUY", "SELL"], {
+        message: "Please select a valid position",
+      }),
+      optionType: z.enum(["CE", "PE"], {
+        message: "Please select a valid option type",
+      }),
+      lots: z.number().min(1, "Lots must be at least 1"),
+      configureLegExpiry: z.string(),
+      strikeType: z.string(),
+      strikeCriteria: z.string(),
+    }),
+  ),
 });
 
 // Export the inferred type
@@ -73,11 +80,23 @@ export default function useStrategyBuilder() {
       slReEntry: "AM",
       overallStopLoss: undefined,
       noEntry: false,
-      segments: "OPT",
-      positions: "BUY",
-      optionType: "CE",
-      lots: 22000,
+      configureLeg: [
+        {
+          segments: "OPT",
+          positions: "BUY",
+          optionType: "CE",
+          lots: 22000,
+          configureLegExpiry: "",
+          strikeType: "",
+          strikeCriteria: "",
+        },
+      ],
     },
+  });
+
+  const { fields, append, remove } = useFieldArray({
+    control: form.control,
+    name: "configureLeg",
   });
 
   // 2. Define a submit handler.
@@ -86,5 +105,5 @@ export default function useStrategyBuilder() {
     console.log(values);
   }
 
-  return { form, onSubmit };
+  return { form, onSubmit, fields, append, remove };
 }
