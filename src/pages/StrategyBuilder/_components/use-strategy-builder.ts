@@ -34,6 +34,16 @@ const formSchema = z.object({
     .min(0, "Overall stop loss must be at least 0")
     .optional(),
   noEntry: z.boolean().optional(),
+  segments: z.enum(["OPT", "FUT"], {
+    message: "Please select a valid segment",
+  }),
+  positions: z.enum(["BUY", "SELL"], {
+    message: "Please select a valid position",
+  }),
+  optionType: z.enum(["CE", "PE"], {
+    message: "Please select a valid option type",
+  }),
+  lots: z.number().min(1, "Lots must be at least 1"),
 });
 
 // Export the inferred type
@@ -63,6 +73,10 @@ export default function useStrategyBuilder() {
       slReEntry: "AM",
       overallStopLoss: undefined,
       noEntry: false,
+      segments: "OPT",
+      positions: "BUY",
+      optionType: "CE",
+      lots: 22000,
     },
   });
 
