@@ -82,6 +82,11 @@ const data = {
       url: "/dashboard/performance?path=performance",
       icon: "/icons/performance.svg",
     },
+    {
+      title: "Community",
+      url: "/dashboard/community?path=community",
+      icon: "/icons/community.svg",
+    },
   ],
 
   navClouds: [

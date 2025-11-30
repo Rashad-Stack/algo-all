@@ -17,6 +17,8 @@ import PrebuildTab from "./pages/Strategies/_components/PrebuildTab";
 import PublicTab from "./pages/Strategies/_components/PublicTab";
 import StrategyAnalyzer from "./pages/StrategyAnalyzer";
 import StrategyBuilder from "./pages/StrategyBuilder";
+import Performance from "./pages/Dashboard/_components/Performance";
+import Community from "./pages/Dashboard/_components/Community";
 
 export default [
   {
@@ -88,11 +90,11 @@ export default [
       },
       {
         path: "performance",
-        element: <div>Performance Page</div>,
+        element: <Performance />
       },
       {
         path: "community",
-        element: <div>Community Page</div>,
+        element: <Community></Community>
       },
     ],
   },
