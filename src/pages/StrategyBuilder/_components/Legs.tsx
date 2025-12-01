@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/accordion";
 import LegsTopBar from "./LegsTopBar";
 import StrategyConfigPanel from "./StrategyConfigPanel";
+import StrategyFeatures from "./StrategyFeatures";
 
 export default function Legs({
   form,
@@ -75,8 +76,9 @@ export default function Legs({
                     </button>
                   </div>
                 </AccordionTrigger>
-                <AccordionContent className="flex justify-center rounded-[6px] bg-transparent">
+                <AccordionContent className="rounded-[6px] bg-transparent">
                   <StrategyConfigPanel form={form} index={index} />
+                  <StrategyFeatures form={form} index={index} />
                 </AccordionContent>
               </AccordionItem>
             ))}

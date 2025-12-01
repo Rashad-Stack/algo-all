@@ -72,6 +72,56 @@ const formSchema = z.object({
       quantity: string().min(1, { message: "Quantity is required" }),
       ce: z.boolean().optional(),
       pe: z.boolean().optional(),
+      target: z.object({
+        type: z.enum(["%", "$"], {
+          message: "Please select a valid target type",
+        }),
+        value: z.string().min(0, "Target must be at least 0"),
+        active: z.boolean(),
+      }),
+      stoploss: z.object({
+        type: z.enum(["%", "$"], {
+          message: "Please select a valid stoploss type",
+        }),
+        value: z.string().min(0, "Stoploss must be at least 0"),
+        active: z.boolean(),
+      }),
+      trailSL: z.object({
+        type: z.enum(["%", "$"], {
+          message: "Please select a valid trail SL type",
+        }),
+        value: z.string().min(0, "Trail SL must be at least 0"),
+        active: z.boolean(),
+      }),
+      waitAndTrade: z.object({
+        type: z.enum(["%", "$"], {
+          message: "Please select a valid wait and trade type",
+        }),
+        value: z.string().min(0, "Wait and Trade must be at least 0"),
+        active: z.boolean(),
+      }),
+      reEntrySL: z.object({
+        type: z.enum(["%", "$"], {
+          message: "Please select a valid re-entry SL type",
+        }),
+        value: z.string().min(0, "Re-entry SL must be at least 0"),
+        active: z.boolean(),
+      }),
+      reEntryTP: z.object({
+        type: z.enum(["%", "$"], {
+          message: "Please select a valid re-entry TP type",
+        }),
+        value: z.string().min(0, "Re-entry TP must be at least 0"),
+        active: z.boolean(),
+      }),
+      rangeBreakout: z.object({
+        type: z.enum(["%", "$"], {
+          message: "Please select a valid range breakout type",
+        }),
+        value: z.string().min(0, "Range Breakout must be at least 0"),
+        active: z.boolean(),
+      }),
+      adjustment: z.boolean(),
     }),
   ),
 });
@@ -129,6 +179,42 @@ export default function useStrategyBuilder() {
           quantity: "22000",
           ce: true,
           pe: true,
+          target: {
+            type: "%",
+            value: "0",
+            active: true,
+          },
+          stoploss: {
+            type: "%",
+            value: "0",
+            active: true,
+          },
+          trailSL: {
+            type: "%",
+            value: "0",
+            active: true,
+          },
+          waitAndTrade: {
+            type: "%",
+            value: "0",
+            active: true,
+          },
+          reEntrySL: {
+            type: "%",
+            value: "0",
+            active: true,
+          },
+          reEntryTP: {
+            type: "%",
+            value: "0",
+            active: true,
+          },
+          rangeBreakout: {
+            type: "%",
+            value: "0",
+            active: true,
+          },
+          adjustment: true,
         },
       ],
     },

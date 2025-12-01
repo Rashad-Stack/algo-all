@@ -158,7 +158,7 @@ export default function StrategyConfigPanel({
                 <FormControl>
                   <span
                     className={cn(
-                      "grid size-[25px] cursor-pointer place-items-center rounded-[5px] bg-[#CEF3D8] text-[9px] leading-[22px] font-bold text-[#2FCA58]",
+                      "grid size-[25px] cursor-pointer place-items-center rounded-[5px] bg-[#FBDDBC] text-[9px] leading-[22px] font-bold text-[#EF8B1D]",
                       field.value ? "grayscale" : "grayscale-0",
                     )}
                     onClick={() => field.onChange(!field.value)}
