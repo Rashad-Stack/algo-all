@@ -69,10 +69,9 @@ const formSchema = z.object({
       expiryType: z.enum(["weekly", "monthly"], {
         message: "Please select a valid expiry type",
       }),
-      optionType: z.enum(["CE", "PE"], {
-        message: "Please select a valid option type",
-      }),
       quantity: string().min(1, { message: "Quantity is required" }),
+      ce: z.boolean().optional(),
+      pe: z.boolean().optional(),
     }),
   ),
 });
@@ -127,8 +126,9 @@ export default function useStrategyBuilder() {
           strikeCriteria: "ATM",
           strikeType: "ATM",
           expiryType: "weekly",
-          optionType: "CE",
           quantity: "22000",
+          ce: true,
+          pe: true,
         },
       ],
     },

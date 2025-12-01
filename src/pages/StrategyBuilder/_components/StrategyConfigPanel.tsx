@@ -11,6 +11,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { cn } from "@/lib/utils";
 import type { UseFormReturn } from "react-hook-form";
 import Quantity from "./Quantity";
 import type { StrategyBuilderFormData } from "./use-strategy-builder";
@@ -24,7 +25,7 @@ export default function StrategyConfigPanel({
 }) {
   return (
     <div className="bg-card w-full">
-      <div className="mx-auto flex max-w-4xl">
+      <div className="mx-auto flex max-w-4xl items-center">
         <FormField
           control={form.control}
           name={`legs.${index}.strikeCriteria`}
@@ -127,6 +128,49 @@ export default function StrategyConfigPanel({
             </FormItem>
           )}
         />
+
+        <div className="flex gap-2.5 px-6 py-7">
+          <FormField
+            control={form.control}
+            name={`legs.${index}.pe`}
+            render={({ field }) => (
+              <FormItem className="flex-1 space-y-[7.05px]">
+                <FormControl>
+                  <span
+                    className={cn(
+                      "grid size-[25px] cursor-pointer place-items-center rounded-[5px] bg-[#CEF3D8] text-[9px] leading-[22px] font-bold text-[#2FCA58]",
+                      field.value ? "grayscale" : "grayscale-0",
+                    )}
+                    onClick={() => field.onChange(!field.value)}
+                  >
+                    B
+                  </span>
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name={`legs.${index}.ce`}
+            render={({ field }) => (
+              <FormItem className="flex-1 space-y-[7.05px]">
+                <FormControl>
+                  <span
+                    className={cn(
+                      "grid size-[25px] cursor-pointer place-items-center rounded-[5px] bg-[#CEF3D8] text-[9px] leading-[22px] font-bold text-[#2FCA58]",
+                      field.value ? "grayscale" : "grayscale-0",
+                    )}
+                    onClick={() => field.onChange(!field.value)}
+                  >
+                    CE
+                  </span>
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        </div>
       </div>
     </div>
   );
