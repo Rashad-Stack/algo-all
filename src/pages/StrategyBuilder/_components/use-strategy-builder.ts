@@ -1,6 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useFieldArray, useForm } from "react-hook-form";
-import { z } from "zod";
+import { useForm } from "react-hook-form";
+import { string, z } from "zod";
 
 const formSchema = z.object({
   strategyName: z.string().min(1, "Strategy name is required"),
@@ -51,6 +51,30 @@ const formSchema = z.object({
       strikeCriteria: z.string(),
     }),
   ),
+  squareOfOneLeg: z.boolean(),
+  squareOfAllLeg: z.boolean(),
+  moveSLtoCost: z.boolean(),
+  waitAndTrade: z.boolean(),
+  reEntryExecutive: z.boolean(),
+  rangeBreakout: z.boolean(),
+  squareOffOnError: z.boolean(),
+  legs: z.array(
+    z.object({
+      strikeCriteria: z.enum(["ITM", "OTM", "ATM"], {
+        message: "Please select a valid duration",
+      }),
+      strikeType: z.enum(["ITM", "OTM", "ATM"], {
+        message: "Please select a valid strike type",
+      }),
+      expiryType: z.enum(["weekly", "monthly"], {
+        message: "Please select a valid expiry type",
+      }),
+      optionType: z.enum(["CE", "PE"], {
+        message: "Please select a valid option type",
+      }),
+      quantity: string().min(1, { message: "Quantity is required" }),
+    }),
+  ),
 });
 
 // Export the inferred type
@@ -91,12 +115,23 @@ export default function useStrategyBuilder() {
           strikeCriteria: "",
         },
       ],
+      squareOfOneLeg: false,
+      squareOfAllLeg: false,
+      moveSLtoCost: false,
+      waitAndTrade: false,
+      reEntryExecutive: false,
+      rangeBreakout: false,
+      squareOffOnError: false,
+      legs: [
+        {
+          strikeCriteria: "ATM",
+          strikeType: "ATM",
+          expiryType: "weekly",
+          optionType: "CE",
+          quantity: "22000",
+        },
+      ],
     },
-  });
-
-  const { fields, append, remove } = useFieldArray({
-    control: form.control,
-    name: "configureLeg",
   });
 
   // 2. Define a submit handler.
@@ -105,5 +140,5 @@ export default function useStrategyBuilder() {
     console.log(values);
   }
 
-  return { form, onSubmit, fields, append, remove };
+  return { form, onSubmit };
 }

@@ -7,12 +7,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Trash2 } from "lucide-react";
-import type {
-  FieldArrayWithId,
-  UseFieldArrayAppend,
-  UseFieldArrayRemove,
-  UseFormReturn,
-} from "react-hook-form";
+import { useFieldArray, type UseFormReturn } from "react-hook-form";
 import ConfigureLegExpiry from "./ConfigureLegExpiry";
 import Lots from "./Lots";
 import OptionType from "./OptionType";
@@ -24,15 +19,14 @@ import type { StrategyBuilderFormData } from "./use-strategy-builder";
 
 export default function ConfigureLeg({
   form,
-  fields,
-  append,
-  remove,
 }: {
   form: UseFormReturn<StrategyBuilderFormData>;
-  fields: FieldArrayWithId<StrategyBuilderFormData>[];
-  append: UseFieldArrayAppend<StrategyBuilderFormData>;
-  remove: UseFieldArrayRemove;
 }) {
+  const { fields, append, remove } = useFieldArray({
+    control: form.control,
+    name: "configureLeg",
+  });
+
   return (
     <section className="px-5">
       <div className="bg-card rounded-xl border-2">
