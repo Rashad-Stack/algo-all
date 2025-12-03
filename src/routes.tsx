@@ -9,6 +9,8 @@ import ResetPasswordForm from "./pages/auth/_components/ResetPasswordForm";
 import SigninForm from "./pages/auth/_components/SigninForm";
 import SignupForm from "./pages/auth/_components/SignupForm";
 import Dashboard from "./pages/Dashboard";
+import Community from "./pages/Dashboard/_components/Community";
+import Performance from "./pages/Dashboard/_components/Performance";
 import DashboardLayout from "./pages/Dashboard/Layout";
 import Strategies from "./pages/Strategies";
 import CustomTab from "./pages/Strategies/_components/CustomTab";
@@ -17,8 +19,6 @@ import PrebuildTab from "./pages/Strategies/_components/PrebuildTab";
 import PublicTab from "./pages/Strategies/_components/PublicTab";
 import StrategyAnalyzer from "./pages/StrategyAnalyzer";
 import StrategyBuilder from "./pages/StrategyBuilder";
-import Performance from "./pages/Dashboard/_components/Performance";
-import Community from "./pages/Dashboard/_components/Community";
 
 export default [
   {
@@ -90,11 +90,11 @@ export default [
       },
       {
         path: "performance",
-        element: <Performance />
+        element: <Performance />,
       },
       {
         path: "community",
-        element: <Community></Community>
+        element: <Community />,
       },
     ],
   },

@@ -4,10 +4,7 @@ import type { ControllerRenderProps } from "react-hook-form";
 import type { StrategyBuilderFormData } from "./use-strategy-builder";
 
 interface LotsProps {
-  field: ControllerRenderProps<
-    StrategyBuilderFormData,
-    `configureLeg.${number}.lots`
-  >;
+  field: ControllerRenderProps<StrategyBuilderFormData, "lots">;
 }
 
 export default function Lots({ field }: { field: LotsProps["field"] }) {

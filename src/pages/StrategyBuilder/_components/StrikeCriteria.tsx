@@ -9,10 +9,7 @@ import type { ControllerRenderProps } from "react-hook-form";
 import type { StrategyBuilderFormData } from "./use-strategy-builder";
 
 interface StrikeCriteriaProps {
-  field: ControllerRenderProps<
-    StrategyBuilderFormData,
-    `configureLeg.${number}.strikeCriteria`
-  >;
+  field: ControllerRenderProps<StrategyBuilderFormData, "strikeCriteria">;
 }
 export default function StrikeCriteria({ field }: StrikeCriteriaProps) {
   return (

@@ -9,10 +9,7 @@ import type { ControllerRenderProps } from "react-hook-form";
 import type { StrategyBuilderFormData } from "./use-strategy-builder";
 
 interface ConfigureLegProps {
-  field: ControllerRenderProps<
-    StrategyBuilderFormData,
-    `configureLeg.${number}.configureLegExpiry`
-  >;
+  field: ControllerRenderProps<StrategyBuilderFormData, "configureLegExpiry">;
 }
 
 export default function ConfigureLegExpiry({ field }: ConfigureLegProps) {

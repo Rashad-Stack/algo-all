@@ -34,23 +34,19 @@ const formSchema = z.object({
     .min(0, "Overall stop loss must be at least 0")
     .optional(),
   noEntry: z.boolean().optional(),
-  configureLeg: z.array(
-    z.object({
-      segments: z.enum(["OPT", "FUT"], {
-        message: "Please select a valid segment",
-      }),
-      positions: z.enum(["BUY", "SELL"], {
-        message: "Please select a valid position",
-      }),
-      optionType: z.enum(["CE", "PE"], {
-        message: "Please select a valid option type",
-      }),
-      lots: z.number().min(1, "Lots must be at least 1"),
-      configureLegExpiry: z.string(),
-      strikeType: z.string(),
-      strikeCriteria: z.string(),
-    }),
-  ),
+  segments: z.enum(["OPT", "FUT"], {
+    message: "Please select a valid segment",
+  }),
+  positions: z.enum(["BUY", "SELL"], {
+    message: "Please select a valid position",
+  }),
+  optionType: z.enum(["CE", "PE"], {
+    message: "Please select a valid option type",
+  }),
+  lots: z.number().min(1, "Lots must be at least 1"),
+  configureLegExpiry: z.string(),
+  strikeType: z.string(),
+  strikeCriteria: z.string(),
   squareOfOneLeg: z.boolean(),
   squareOfAllLeg: z.boolean(),
   moveSLtoCost: z.boolean(),
@@ -153,17 +149,13 @@ export default function useStrategyBuilder() {
       slReEntry: "AM",
       overallStopLoss: undefined,
       noEntry: false,
-      configureLeg: [
-        {
-          segments: "OPT",
-          positions: "BUY",
-          optionType: "CE",
-          lots: 22000,
-          configureLegExpiry: "",
-          strikeType: "",
-          strikeCriteria: "",
-        },
-      ],
+      segments: "OPT",
+      positions: "BUY",
+      optionType: "CE",
+      lots: 22000,
+      configureLegExpiry: "",
+      strikeType: "",
+      strikeCriteria: "",
       squareOfOneLeg: false,
       squareOfAllLeg: false,
       moveSLtoCost: false,
@@ -171,52 +163,7 @@ export default function useStrategyBuilder() {
       reEntryExecutive: false,
       rangeBreakout: false,
       squareOffOnError: false,
-      legs: [
-        {
-          strikeCriteria: "ATM",
-          strikeType: "ATM",
-          expiryType: "weekly",
-          quantity: "22000",
-          ce: true,
-          pe: true,
-          target: {
-            type: "%",
-            value: "",
-            active: true,
-          },
-          stoploss: {
-            type: "%",
-            value: "",
-            active: true,
-          },
-          trailSL: {
-            type: "%",
-            value: "",
-            active: true,
-          },
-          waitAndTrade: {
-            type: "%",
-            value: "",
-            active: true,
-          },
-          reEntrySL: {
-            type: "%",
-            value: "",
-            active: true,
-          },
-          reEntryTP: {
-            type: "%",
-            value: "",
-            active: true,
-          },
-          rangeBreakout: {
-            type: "%",
-            value: "",
-            active: true,
-          },
-          adjustment: true,
-        },
-      ],
+      legs: [],
     },
   });
 
