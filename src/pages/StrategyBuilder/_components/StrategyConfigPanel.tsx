@@ -132,18 +132,16 @@ export default function StrategyConfigPanel({
         <div className="flex gap-2.5 px-6 py-7">
           <FormField
             control={form.control}
-            name={`legs.${index}.pe`}
+            name={`legs.${index}.positions`}
             render={({ field }) => (
               <FormItem className="flex-1 space-y-[7.05px]">
                 <FormControl>
                   <span
                     className={cn(
                       "grid size-[25px] cursor-pointer place-items-center rounded-[5px] bg-[#CEF3D8] text-[9px] leading-[22px] font-bold text-[#2FCA58]",
-                      field.value ? "grayscale" : "grayscale-0",
                     )}
-                    onClick={() => field.onChange(!field.value)}
                   >
-                    B
+                    {field.value[0].toUpperCase()}
                   </span>
                 </FormControl>
                 <FormMessage />
@@ -152,18 +150,16 @@ export default function StrategyConfigPanel({
           />
           <FormField
             control={form.control}
-            name={`legs.${index}.ce`}
+            name={`legs.${index}.optionType`}
             render={({ field }) => (
               <FormItem className="flex-1 space-y-[7.05px]">
                 <FormControl>
                   <span
                     className={cn(
                       "grid size-[25px] cursor-pointer place-items-center rounded-[5px] bg-[#FBDDBC] text-[9px] leading-[22px] font-bold text-[#EF8B1D]",
-                      field.value ? "grayscale" : "grayscale-0",
                     )}
-                    onClick={() => field.onChange(!field.value)}
                   >
-                    CE
+                    {field.value}
                   </span>
                 </FormControl>
                 <FormMessage />

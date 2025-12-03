@@ -22,14 +22,14 @@ export default function StrikeType({ field }: StrikeTypeProps) {
         />
       </SelectTrigger>
       <SelectContent>
-        <SelectItem value="weekly" className="cursor-pointer">
-          Weekly
+        <SelectItem value="ITM" className="cursor-pointer">
+          ITM Type
         </SelectItem>
-        <SelectItem value="monthly" className="cursor-pointer">
-          Monthly
+        <SelectItem value="OTM" className="cursor-pointer">
+          OTM Type
         </SelectItem>
-        <SelectItem value="quarterly" className="cursor-pointer">
-          Quarterly
+        <SelectItem value="ATM" className="cursor-pointer">
+          ATM Type
         </SelectItem>
       </SelectContent>
     </Select>

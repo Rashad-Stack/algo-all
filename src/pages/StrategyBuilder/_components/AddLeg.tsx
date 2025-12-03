@@ -9,9 +9,12 @@ export default function AddLeg({
   form: UseFormReturn<StrategyBuilderFormData>;
   append: UseFieldArrayAppend<StrategyBuilderFormData, "legs">;
 }) {
-  const quantity = form.getValues("quantity");
-  const positions = form.getValues("positions");
-  const optionType = form.getValues("optionType");
+  const quantity = form.watch("quantity");
+  const positions = form.watch("positions");
+  const optionType = form.watch("optionType");
+  const expiryType = form.watch("configureLegExpiry") as "weekly" | "monthly";
+  const strikeType = form.watch("strikeType") as "ITM" | "OTM" | "ATM";
+  const strikeCriteria = form.watch("strikeCriteria") as "ITM" | "OTM" | "ATM";
 
   return (
     <Button
@@ -19,9 +22,9 @@ export default function AddLeg({
       className="text-primary bg-primary/30! cursor-pointer rounded-sm text-[11px] leading-[22px] font-normal"
       onClick={() =>
         append({
-          strikeCriteria: "ATM",
-          strikeType: "ATM",
-          expiryType: "weekly",
+          strikeCriteria: strikeCriteria,
+          strikeType: strikeType,
+          expiryType: expiryType,
           quantity: quantity.toString(),
           positions: positions,
           optionType: optionType,

@@ -3,6 +3,7 @@ import { useForm } from "react-hook-form";
 import { string, z } from "zod";
 
 const formSchema = z.object({
+  // Top bar
   strategyName: z.string().min(1, "Strategy name is required"),
   strategyDescription: z.string().min(1, "Description is required"),
   orderType: z.enum(["MIS", "CNC"], {
@@ -10,6 +11,8 @@ const formSchema = z.object({
   }),
   instruments: z.string().min(1, "Instruments are required"),
   underlying: z.string().min(1, "Underlying is required"),
+
+  // Time Settings
   strategyFeature: z.enum(["INTRADAY", "POSITIONAL"], {
     message: "Please select a valid strategy feature",
   }),
@@ -21,6 +24,8 @@ const formSchema = z.object({
   type: z.string(),
   beforeExpiryStartDate: z.string(),
   beforeExpiryEndDate: z.string(),
+
+  // MTM Settings
   overallTarget: z
     .number()
     .min(0, "Overall target must be at least 0")
@@ -34,6 +39,8 @@ const formSchema = z.object({
     .min(0, "Overall stop loss must be at least 0")
     .optional(),
   noEntry: z.boolean().optional(),
+
+  // Configure Leg
   segments: z.enum(["OPT", "FUT"], {
     message: "Please select a valid segment",
   }),
@@ -47,6 +54,8 @@ const formSchema = z.object({
   configureLegExpiry: z.string(),
   strikeType: z.string(),
   strikeCriteria: z.string(),
+
+  // Legs Settings
   squareOfOneLeg: z.boolean(),
   squareOfAllLeg: z.boolean(),
   moveSLtoCost: z.boolean(),
