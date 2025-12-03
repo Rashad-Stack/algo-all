@@ -1,5 +1,10 @@
 import { Badge } from "@/components/ui/badge";
-import { useFieldArray, type UseFormReturn } from "react-hook-form";
+import {
+  type FieldArrayWithId,
+  type UseFieldArrayAppend,
+  type UseFieldArrayRemove,
+  type UseFormReturn,
+} from "react-hook-form";
 import type { StrategyBuilderFormData } from "./use-strategy-builder";
 
 import Icon from "@/components/Icon";
@@ -15,14 +20,15 @@ import StrategyFeatures from "./StrategyFeatures";
 
 export default function Legs({
   form,
+  fields,
+  append,
+  remove,
 }: {
   form: UseFormReturn<StrategyBuilderFormData>;
+  fields: FieldArrayWithId<StrategyBuilderFormData, "legs", "id">[];
+  append: UseFieldArrayAppend<StrategyBuilderFormData, "legs">;
+  remove: UseFieldArrayRemove;
 }) {
-  const { fields, append, remove } = useFieldArray({
-    control: form.control,
-    name: "legs",
-  });
-
   return (
     <section className="px-5">
       <div className="bg-primary/30 border-primary/20 rounded-xl border-2">

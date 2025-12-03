@@ -1,18 +1,17 @@
 import { Button } from "@/components/ui/button";
-import { useFieldArray, type UseFormReturn } from "react-hook-form";
+import { type UseFieldArrayAppend, type UseFormReturn } from "react-hook-form";
 import type { StrategyBuilderFormData } from "./use-strategy-builder";
 
 export default function AddLeg({
   form,
+  append,
 }: {
   form: UseFormReturn<StrategyBuilderFormData>;
+  append: UseFieldArrayAppend<StrategyBuilderFormData, "legs">;
 }) {
-  console.log("🚀 ~ AddLeg.tsx:11 ~ AddLeg ~ form:", form.getValues("lots"));
-
-  const { append } = useFieldArray({
-    control: form.control,
-    name: "legs",
-  });
+  const quantity = form.getValues("quantity");
+  const positions = form.getValues("positions");
+  const optionType = form.getValues("optionType");
 
   return (
     <Button
@@ -23,9 +22,9 @@ export default function AddLeg({
           strikeCriteria: "ATM",
           strikeType: "ATM",
           expiryType: "weekly",
-          quantity: "22000",
-          ce: true,
-          pe: true,
+          quantity: quantity.toString(),
+          positions: positions,
+          optionType: optionType,
           target: {
             type: "%",
             value: "",

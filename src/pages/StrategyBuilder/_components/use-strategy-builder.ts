@@ -43,7 +43,7 @@ const formSchema = z.object({
   optionType: z.enum(["CE", "PE"], {
     message: "Please select a valid option type",
   }),
-  lots: z.number().min(1, "Lots must be at least 1"),
+  quantity: z.number().min(1, "Lots must be at least 1"),
   configureLegExpiry: z.string(),
   strikeType: z.string(),
   strikeCriteria: z.string(),
@@ -66,8 +66,12 @@ const formSchema = z.object({
         message: "Please select a valid expiry type",
       }),
       quantity: string().min(1, { message: "Quantity is required" }),
-      ce: z.boolean().optional(),
-      pe: z.boolean().optional(),
+      positions: z.enum(["BUY", "SELL"], {
+        message: "Please select a valid position",
+      }),
+      optionType: z.enum(["CE", "PE"], {
+        message: "Please select a valid option type",
+      }),
       target: z.object({
         type: z.enum(["%", "$"], {
           message: "Please select a valid target type",
@@ -152,7 +156,7 @@ export default function useStrategyBuilder() {
       segments: "OPT",
       positions: "BUY",
       optionType: "CE",
-      lots: 22000,
+      quantity: 22000,
       configureLegExpiry: "",
       strikeType: "",
       strikeCriteria: "",

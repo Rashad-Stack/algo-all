@@ -5,7 +5,12 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import { type UseFormReturn } from "react-hook-form";
+import {
+  type FieldArrayWithId,
+  type UseFieldArrayAppend,
+  type UseFieldArrayRemove,
+  type UseFormReturn,
+} from "react-hook-form";
 import AddLeg from "./AddLeg";
 import ConfigureLegExpiry from "./ConfigureLegExpiry";
 import Lots from "./Lots";
@@ -18,8 +23,12 @@ import type { StrategyBuilderFormData } from "./use-strategy-builder";
 
 export default function ConfigureLeg({
   form,
+  append,
 }: {
   form: UseFormReturn<StrategyBuilderFormData>;
+  fields: FieldArrayWithId<StrategyBuilderFormData, "legs", "id">[];
+  append: UseFieldArrayAppend<StrategyBuilderFormData, "legs">;
+  remove: UseFieldArrayRemove;
 }) {
   return (
     <section className="px-5">
@@ -79,7 +88,7 @@ export default function ConfigureLeg({
 
             <FormField
               control={form.control}
-              name="lots"
+              name="quantity"
               render={({ field }) => (
                 <FormItem className="flex-1 space-y-[7.05px] px-6 py-7">
                   <FormLabel className="text-[10px] leading-normal font-medium text-[#6C6C6C]">
@@ -145,7 +154,7 @@ export default function ConfigureLeg({
           </div>
         </div>
         <div className="flex justify-center p-7">
-          <AddLeg form={form} />
+          <AddLeg form={form} append={append} />
         </div>
       </div>
     </section>
