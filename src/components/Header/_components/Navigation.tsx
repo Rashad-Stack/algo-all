@@ -1,14 +1,14 @@
 import { Button } from "@/components/ui/button";
-import { Link, NavLink } from "react-router";
+import { Link } from "react-router";
 
 export default function Navigation() {
   return (
     <ul className="flex items-center gap-8">
       {menuItems.map((item) => (
         <li key={item.link}>
-          <NavLink to={item.link} className="text-base font-normal">
+          <a href={item.link} className="text-base font-normal">
             {item.name}
-          </NavLink>
+          </a>
         </li>
       ))}
       <Link to="/auth">

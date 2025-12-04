@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 
 export default function TradingPlan() {
   return (
-    <section className="bg-[#F6F8FB]">
+    <section id="pricing" className="bg-[#F6F8FB]">
       <div className="container mx-auto max-w-7xl py-20.5 max-2xl:px-4 sm:py-20">
         <div className="mx-auto flex max-w-[810px] flex-col items-center">
           <h1 className="text-center text-4xl leading-10 font-normal max-sm:max-w-xs sm:text-5xl">

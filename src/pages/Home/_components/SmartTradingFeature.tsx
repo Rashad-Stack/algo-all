@@ -3,7 +3,7 @@ import { Link } from "react-router";
 
 export default function SmartTradingFeature() {
   return (
-    <section>
+    <section id="features">
       <div className="container mx-auto py-20.5 max-2xl:px-4 sm:py-20">
         <div className="mx-auto max-w-4xl">
           <h1 className="text-center text-4xl leading-10 font-normal sm:text-5xl">

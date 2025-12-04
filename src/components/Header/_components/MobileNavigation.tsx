@@ -10,7 +10,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { Link, NavLink } from "react-router";
+import { Link } from "react-router";
 
 export default function MobileNavigation() {
   return (
@@ -29,9 +29,9 @@ export default function MobileNavigation() {
             {menuItems.map((item) => (
               <li key={item.link}>
                 <SheetClose asChild>
-                  <NavLink to={item.link} className="text-base font-normal">
+                  <a href={item.link} className="text-base font-normal">
                     {item.name}
-                  </NavLink>
+                  </a>
                 </SheetClose>
               </li>
             ))}

@@ -3,7 +3,7 @@ import ContactForm from "./ContactForm";
 
 export default function GetInTouch() {
   return (
-    <section className="bg-white pt-20 pb-[104px] sm:pb-20">
+    <section id="contact" className="bg-white pt-20 pb-[104px] sm:pb-20">
       <div className="container mx-auto max-w-7xl max-2xl:px-4">
         <div className="mx-auto flex max-w-[810px] flex-col items-center">
           <h1 className="text-center text-4xl leading-10 font-normal text-[#202937] max-sm:max-w-xs sm:text-5xl">
