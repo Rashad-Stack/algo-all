@@ -1,5 +1,6 @@
 import Icon from "@/components/Icon";
 import { Button } from "@/components/ui/button";
+import { Link } from "react-router";
 
 export default function Hero() {
   return (
@@ -15,19 +16,23 @@ export default function Hero() {
         </p>
 
         <div className="mt-4 flex flex-col items-center justify-center gap-4 sm:mt-9 sm:flex-row">
-          <Button
-            size={"lg"}
-            className="flex cursor-pointer items-center gap-4 rounded-[6px] text-sm font-normal"
-          >
-            <span> Start Trading Now</span> <Icon src="/icons/right-sm.svg" />
-          </Button>
+          <Link to="/auth">
+            <Button
+              size={"lg"}
+              className="flex cursor-pointer items-center gap-4 rounded-[6px] text-sm font-normal"
+            >
+              <span> Start Trading Now</span> <Icon src="/icons/right-sm.svg" />
+            </Button>
+          </Link>
 
-          <Button
-            variant={"outline"}
-            className="text-primary border-primary cursor-pointer rounded-[6px] border-2 bg-transparent! text-sm font-normal"
-          >
-            Learn More
-          </Button>
+          <a href="#features">
+            <Button
+              variant={"outline"}
+              className="text-primary border-primary cursor-pointer rounded-[6px] border-2 bg-transparent! text-sm font-normal"
+            >
+              Learn More
+            </Button>
+          </a>
         </div>
 
         <div className="mx-auto mt-12 flex w-full max-w-xl flex-col justify-between gap-8 sm:flex-row">

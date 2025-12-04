@@ -4,7 +4,6 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Link } from "react-router";
 
 export default function Faq() {
   return (
@@ -47,12 +46,12 @@ export default function Faq() {
           Still have questions? We're here to help.
         </p>
 
-        <Link
-          to="/contact"
+        <a
+          href="#contact"
           className="mt-5 block text-center text-base leading-6 font-normal text-[#FF7F0F] hover:underline"
         >
           Contact our support team →
-        </Link>
+        </a>
       </div>
     </section>
   );
