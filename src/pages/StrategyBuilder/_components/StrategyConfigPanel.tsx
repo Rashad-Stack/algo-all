@@ -24,7 +24,7 @@ export default function StrategyConfigPanel({
   index: number;
 }) {
   return (
-    <div className="bg-card w-full">
+    <div className="bg-card w-full rounded-t-xl">
       <div className="mx-auto flex max-w-4xl items-center">
         <FormField
           control={form.control}

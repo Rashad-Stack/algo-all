@@ -25,7 +25,7 @@ export default function StrategyFeatures({
   index: number;
 }) {
   return (
-    <div className="bg-card flex">
+    <div className="bg-card flex rounded-b-xl">
       <FormField
         control={form.control}
         name={`legs.${index}.target`}

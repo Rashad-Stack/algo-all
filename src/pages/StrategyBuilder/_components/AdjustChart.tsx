@@ -1,213 +1,261 @@
-export default function AdjustChart() {
+import Icon from "@/components/Icon";
+
+interface AdjustChartProps {
+  data?: {
+    level1: { left: "SL" | "TP"; right: "SL" | "TP" };
+    level2: Array<{ type: "SL" | "TP"; value?: string }>;
+    level3: Array<{ type: "SL" | "TP"; value?: string }>;
+    selectedPath?: number[];
+    values?: {
+      level1?: { left?: string; right?: string };
+      level2?: string[];
+      level3?: string[];
+    };
+  };
+}
+
+export default function AdjustChart({ data }: AdjustChartProps) {
+  // Default data if none provided
+  const defaultData = {
+    level1: { left: "SL" as const, right: "TP" as const },
+    level2: [
+      { type: "SL" as const },
+      { type: "TP" as const },
+      { type: "SL" as const },
+      { type: "TP" as const },
+    ],
+    level3: [
+      { type: "SL" as const },
+      { type: "TP" as const },
+      { type: "SL" as const },
+      { type: "TP" as const },
+    ],
+    selectedPath: [0, 3], // Example: first node in level2, fourth node in level3
+    values: {
+      level1: { left: "L1-1", right: "L1-2" },
+      level2: ["L1-1", "", "", "L1-2"],
+      level3: ["", "", "", ""],
+    },
+  };
+
+  const chartData = data || defaultData;
+
+  // Helper function to get node colors
+  const getNodeColors = (type: "SL" | "TP") => {
+    return type === "SL"
+      ? { bg: "#EFCCCC", text: "#FF5050" }
+      : { bg: "#CEF3D8", text: "#2FCA58" };
+  };
+
+  // Helper function to determine if node should show value bar
+  const shouldShowValueBar = (level: number, index: number) => {
+    if (level === 1) return true; // Level 1 always shows bars
+    if (level === 2) return index === 0 || index === 3; // Level 2: first and last
+    return false; // Level 3: no bars
+  };
+
   return (
-    <div className="relative h-[400px] w-full rounded-lg border-4 border-orange-300 bg-orange-200 p-6">
-      {/* Fullscreen icon */}
-      <div className="absolute top-4 right-4">
-        <svg
-          className="h-4 w-4 text-gray-600"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"
-          />
-        </svg>
+    <div className="bg-card relative w-full overflow-hidden rounded-lg">
+      <div className="bg-primary/60 flex h-5 w-full items-center justify-end p-4">
+        <Icon src="/icons/full-screen.svg" className="size-4" />
       </div>
+      <div className="grid place-items-center p-6">
+        <svg
+          width="70%"
+          height="70%"
+          viewBox="0 0 229 190"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          {/* Connection lines from Figma - keeping original paths */}
+          <path
+            d="M66.0681 49.5L66.0688 66.7683M39.1667 93.3208C39.1667 93.3208 36.6611 91.7964 44.5689 81.6257C52.4768 71.4551 66.0688 66.7683 66.0688 66.7683M66.0688 66.7683C66.0688 66.7683 82.4188 73.9535 88.1667 81.5934C93.9147 89.2333 92.2015 93.2814 92.2015 93.2814"
+            stroke="#6C6C6C"
+          />
+          <mask id="path-2-inside-1_356_733" fill="white">
+            <path d="M65 5C65 2.23858 67.2386 0 70 0H155C157.761 0 160 2.23858 160 5V21C160 23.7614 157.761 26 155 26H70C67.2386 26 65 23.7614 65 21V5Z" />
+          </mask>
+          <path
+            d="M64 5C64 1.68629 66.6863 -1 70 -1H155C158.314 -1 161 1.68629 161 5H159C159 2.79086 157.209 1 155 1H70C67.7909 1 66 2.79086 66 5H64ZM160 26H65H160ZM70 26C66.6863 26 64 23.3137 64 20V5C64 1.68629 66.6863 -1 70 -1V1C67.7909 1 66 2.79086 66 5V21C66 23.7614 67.7909 26 70 26ZM155 -1C158.314 -1 161 1.68629 161 5V20C161 23.3137 158.314 26 155 26C157.209 26 159 23.7614 159 21V5C159 2.79086 157.209 1 155 1V-1Z"
+            fill="#6C6C6C"
+            mask="url(#path-2-inside-1_356_733)"
+          />
 
-      {/* Main content area */}
-      <div className="relative h-full w-full rounded bg-gray-50 p-8">
-        {/* Central rectangle */}
-        <div className="absolute top-12 left-1/2 h-12 w-24 -translate-x-1/2 transform rounded border-2 border-gray-400 bg-white"></div>
+          {/* Additional connection paths */}
+          <path
+            d="M40.0671 117.015L40.0671 134.775M13.165 161.327C13.165 161.327 10.6594 159.803 18.5673 149.632C26.4751 139.461 40.0671 134.775 40.0671 134.775M40.0671 134.775C40.0671 134.775 56.4171 141.96 62.1651 149.6C67.9131 157.24 66.1999 161.288 66.1999 161.288"
+            stroke="#6C6C6C"
+          />
+          <path
+            d="M158.067 48.9999L158.068 66.7683M131.166 93.3209C131.166 93.3209 128.66 91.7964 136.568 81.6258C144.476 71.4551 158.068 66.7683 158.068 66.7683M158.068 66.7683C158.068 66.7683 174.418 73.9535 180.166 81.5934C185.914 89.2333 184.201 93.2814 184.201 93.2814"
+            stroke="#6C6C6C"
+          />
+          <path
+            d="M185.069 119L185.069 136.772M158.167 163.324C158.167 163.324 155.662 161.8 163.569 151.629C171.477 141.459 185.069 136.772 185.069 136.772M185.069 136.772C185.069 136.772 201.419 143.957 207.167 151.597C212.915 159.237 211.202 163.285 211.202 163.285"
+            stroke="#6C6C6C"
+          />
 
-        {/* Level 1 - Top row */}
-        <div className="absolute top-28 left-1/2 flex -translate-x-1/2 transform gap-32">
-          {/* Left side */}
-          <div className="relative">
-            {/* SL badge */}
-            <div className="mb-2 flex h-8 w-8 items-center justify-center rounded bg-red-300 text-xs font-bold text-red-700">
-              SL
-            </div>
-            {/* Connection point */}
-            <div className="mx-auto h-4 w-4 rounded-full border-2 border-gray-400 bg-white"></div>
-            {/* Curved line to bottom */}
-            <svg className="absolute top-12 left-2" width="40" height="40">
-              <path
-                d="M 8 0 Q 8 20 -24 20"
-                stroke="#666"
-                strokeWidth="2"
-                fill="none"
+          {/* Dynamic Level 1 Nodes */}
+          <rect
+            x="53"
+            y="19"
+            width="30"
+            height="30"
+            rx="5"
+            fill={getNodeColors(chartData.level1.left).bg}
+          />
+          <text
+            x="68"
+            y="39"
+            textAnchor="middle"
+            fill={getNodeColors(chartData.level1.left).text}
+            fontSize="14"
+            fontWeight="bold"
+          >
+            {chartData.level1.left}
+          </text>
+
+          <rect
+            x="145"
+            y="19"
+            width="30"
+            height="30"
+            rx="5"
+            fill={getNodeColors(chartData.level1.right).bg}
+          />
+          <text
+            x="160"
+            y="39"
+            textAnchor="middle"
+            fill={getNodeColors(chartData.level1.right).text}
+            fontSize="14"
+            fontWeight="bold"
+          >
+            {chartData.level1.right}
+          </text>
+
+          {/* Dynamic Value Bars for Level 1 */}
+          {shouldShowValueBar(1, 0) && (
+            <g>
+              <rect
+                x="56"
+                y="55"
+                width="24"
+                height="10"
+                rx="3"
+                fill="#B8B7B7"
               />
-            </svg>
-            <svg className="absolute top-12 left-2" width="40" height="40">
-              <path
-                d="M 8 0 Q 8 20 40 20"
-                stroke="#666"
-                strokeWidth="2"
-                fill="none"
+              <text x="68" y="62" textAnchor="middle" fill="black" fontSize="8">
+                {chartData.values?.level1?.left || "L1-1"}
+              </text>
+            </g>
+          )}
+          {shouldShowValueBar(1, 1) && (
+            <g>
+              <rect
+                x="146"
+                y="55"
+                width="24"
+                height="10"
+                rx="3"
+                fill="#B8B7B7"
               />
-            </svg>
-          </div>
+              <text
+                x="158"
+                y="62"
+                textAnchor="middle"
+                fill="black"
+                fontSize="8"
+              >
+                {chartData.values?.level1?.right || "L1-1"}
+              </text>
+            </g>
+          )}
 
-          {/* Right side */}
-          <div className="relative">
-            {/* TP badge */}
-            <div className="mb-2 flex h-8 w-8 items-center justify-center rounded bg-green-300 text-xs font-bold text-green-700">
-              TP
-            </div>
-            {/* Connection point */}
-            <div className="mx-auto h-4 w-4 rounded-full border-2 border-gray-400 bg-white"></div>
-            {/* Curved line to bottom */}
-            <svg className="absolute top-12 left-2" width="40" height="40">
-              <path
-                d="M 8 0 Q 8 20 -24 20"
-                stroke="#666"
-                strokeWidth="2"
-                fill="none"
+          {/* Dynamic Level 2 Nodes */}
+          {chartData.level2.map((node, index) => {
+            const xPositions = [26, 80, 118, 172];
+            const colors = getNodeColors(node.type);
+            return (
+              <g key={`level2-${index}`}>
+                <rect
+                  x={xPositions[index]}
+                  y="90"
+                  width="30"
+                  height="30"
+                  rx="5"
+                  fill={colors.bg}
+                />
+                <text
+                  x={xPositions[index] + 15}
+                  y="110"
+                  textAnchor="middle"
+                  fill={colors.text}
+                  fontSize="12"
+                  fontWeight="bold"
+                >
+                  {node.type}
+                </text>
+                {shouldShowValueBar(2, index) && (
+                  <g>
+                    <rect
+                      x={xPositions[index] + 3}
+                      y="125"
+                      width="24"
+                      height="10"
+                      rx="3"
+                      fill="#B8B7B7"
+                    />
+                    <text
+                      x={xPositions[index] + 15}
+                      y="132"
+                      textAnchor="middle"
+                      fill="black"
+                      fontSize="8"
+                    >
+                      {chartData.values?.level2?.[index] || "L1-1"}
+                    </text>
+                  </g>
+                )}
+              </g>
+            );
+          })}
+
+          {/* Dynamic Level 3 Nodes */}
+          {chartData.level3.map((node, index) => {
+            const xPositions = [0, 54, 145, 199];
+            const colors = getNodeColors(node.type);
+            return (
+              <rect
+                key={`level3-${index}`}
+                x={xPositions[index]}
+                y="157.938"
+                width="30"
+                height="30"
+                rx="5"
+                fill={colors.bg}
               />
-            </svg>
-            <svg className="absolute top-12 left-2" width="40" height="40">
-              <path
-                d="M 8 0 Q 8 20 40 20"
-                stroke="#666"
-                strokeWidth="2"
-                fill="none"
-              />
-            </svg>
-          </div>
-        </div>
+            );
+          })}
 
-        {/* Level 2 - Second row */}
-        <div className="absolute top-52 left-1/2 flex -translate-x-1/2 transform gap-8">
-          {/* SL */}
-          <div className="flex h-8 w-8 items-center justify-center rounded bg-red-300 text-xs font-bold text-red-700">
-            SL
-          </div>
-          {/* TP */}
-          <div className="flex h-8 w-8 items-center justify-center rounded bg-green-300 text-xs font-bold text-green-700">
-            TP
-          </div>
-          {/* SL */}
-          <div className="flex h-8 w-8 items-center justify-center rounded bg-red-300 text-xs font-bold text-red-700">
-            SL
-          </div>
-          {/* TP */}
-          <div className="flex h-8 w-8 items-center justify-center rounded bg-green-300 text-xs font-bold text-green-700">
-            TP
-          </div>
-        </div>
-
-        {/* Connection points for level 2 */}
-        <div className="absolute top-64 left-1/2 flex -translate-x-1/2 transform gap-8">
-          <div className="h-4 w-4 rounded-full border-2 border-gray-400 bg-white"></div>
-          <div className="h-4 w-4 rounded-full border-2 border-gray-400 bg-white"></div>
-          <div className="h-4 w-4 rounded-full border-2 border-gray-400 bg-white"></div>
-          <div className="h-4 w-4 rounded-full border-2 border-gray-400 bg-white"></div>
-        </div>
-
-        {/* Level 3 - Bottom row */}
-        <div className="absolute top-80 left-1/2 flex -translate-x-1/2 transform gap-16">
-          {/* Left pair */}
-          <div className="flex gap-4">
-            <div className="flex h-8 w-8 items-center justify-center rounded bg-red-300 text-xs font-bold text-red-700">
-              SL
-            </div>
-            <div className="flex h-8 w-8 items-center justify-center rounded bg-green-300 text-xs font-bold text-green-700">
-              TP
-            </div>
-          </div>
-          {/* Right pair */}
-          <div className="flex gap-4">
-            <div className="flex h-8 w-8 items-center justify-center rounded bg-red-300 text-xs font-bold text-red-700">
-              SL
-            </div>
-            <div className="flex h-8 w-8 items-center justify-center rounded bg-green-300 text-xs font-bold text-green-700">
-              TP
-            </div>
-          </div>
-        </div>
-
-        {/* Vertical connecting lines */}
-        <div className="absolute top-24 left-1/2 h-40 w-0.5 -translate-x-1/2 transform bg-gray-400"></div>
-
-        {/* Curved connecting lines */}
-        <svg className="absolute top-32 left-1/2 h-32 w-64 -translate-x-1/2 transform">
-          <path
-            d="M 80 20 Q 80 40 32 60"
-            stroke="#666"
-            strokeWidth="2"
-            fill="none"
-          />
-          <path
-            d="M 80 20 Q 80 40 128 60"
-            stroke="#666"
-            strokeWidth="2"
-            fill="none"
-          />
-          <path
-            d="M 184 20 Q 184 40 136 60"
-            stroke="#666"
-            strokeWidth="2"
-            fill="none"
-          />
-          <path
-            d="M 184 20 Q 184 40 232 60"
-            stroke="#666"
-            strokeWidth="2"
-            fill="none"
-          />
-
-          <path
-            d="M 32 80 Q 32 100 16 120"
-            stroke="#666"
-            strokeWidth="2"
-            fill="none"
-          />
-          <path
-            d="M 32 80 Q 32 100 48 120"
-            stroke="#666"
-            strokeWidth="2"
-            fill="none"
-          />
-          <path
-            d="M 128 80 Q 128 100 112 120"
-            stroke="#666"
-            strokeWidth="2"
-            fill="none"
-          />
-          <path
-            d="M 128 80 Q 128 100 144 120"
-            stroke="#666"
-            strokeWidth="2"
-            fill="none"
-          />
-          <path
-            d="M 136 80 Q 136 100 120 120"
-            stroke="#666"
-            strokeWidth="2"
-            fill="none"
-          />
-          <path
-            d="M 136 80 Q 136 100 152 120"
-            stroke="#666"
-            strokeWidth="2"
-            fill="none"
-          />
-          <path
-            d="M 232 80 Q 232 100 216 120"
-            stroke="#666"
-            strokeWidth="2"
-            fill="none"
-          />
-          <path
-            d="M 232 80 Q 232 100 248 120"
-            stroke="#666"
-            strokeWidth="2"
-            fill="none"
-          />
+          {/* Dynamic Level 3 Text */}
+          {chartData.level3.map((node, index) => {
+            const xPositions = [15, 69, 160, 214];
+            const colors = getNodeColors(node.type);
+            return (
+              <text
+                key={`level3-text-${index}`}
+                x={xPositions[index]}
+                y="177"
+                textAnchor="middle"
+                fill={colors.text}
+                fontSize="12"
+                fontWeight="bold"
+              >
+                {node.type}
+              </text>
+            );
+          })}
         </svg>
       </div>
     </div>

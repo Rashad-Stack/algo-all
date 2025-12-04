@@ -40,7 +40,7 @@ export default function Adjustment({
   });
 
   return (
-    <div className="bg-card flex gap-[22px]">
+    <div className="mt-2 flex gap-[22px] rounded-xl">
       <div className="flex-1">
         <div className="flex items-end justify-between">
           <FormField
@@ -93,9 +93,8 @@ export default function Adjustment({
 
         <AdjustmentStrategyFeatures form={form} fields={fields} index={index} />
       </div>
-      <div className="flex-1">
-        <AdjustChart />
-      </div>
+
+      <AdjustChart />
     </div>
   );
 }

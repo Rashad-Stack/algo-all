@@ -41,7 +41,7 @@ export default function Adjustments({
       {fields &&
         fields.length > 0 &&
         fields.map((_, idx) => (
-          <div key={index} className="bg-card">
+          <div key={index} className="bg-card mt-4 rounded-t-xl px-6 py-7">
             <div className="bg-card w-full">
               <div className="flex w-full items-center justify-end gap-2">
                 <button
@@ -65,12 +65,12 @@ export default function Adjustments({
                   <Icon src="/icons/trash.svg" />
                 </button>
               </div>
-              <div className="mx-auto flex max-w-4xl items-center">
+              <div className="mx-auto flex max-w-4xl items-center gap-2.5">
                 <FormField
                   control={form.control}
                   name={`legs.${index}.adjustments.${idx}.strikeCriteria`}
                   render={({ field }) => (
-                    <FormItem className="flex-1 space-y-[7.05px] px-6 py-7">
+                    <FormItem className="flex-1 space-y-[7.05px]">
                       <FormControl>
                         <Select
                           value={field.value}
@@ -104,7 +104,7 @@ export default function Adjustments({
                   control={form.control}
                   name={`legs.${index}.adjustments.${idx}.strikeType`}
                   render={({ field }) => (
-                    <FormItem className="flex-1 space-y-[7.05px] px-6 py-7">
+                    <FormItem className="flex-1 space-y-[7.05px]">
                       <FormControl>
                         <Select
                           value={field.value}
@@ -138,7 +138,7 @@ export default function Adjustments({
                   control={form.control}
                   name={`legs.${index}.adjustments.${idx}.expiryType`}
                   render={({ field }) => (
-                    <FormItem className="flex-1 space-y-[7.05px] px-6 py-7">
+                    <FormItem className="flex-1 space-y-[7.05px]">
                       <FormControl>
                         <Select
                           value={field.value}
@@ -171,20 +171,20 @@ export default function Adjustments({
                   )}
                 />
 
-                <FormField
-                  control={form.control}
-                  name={`legs.${index}.adjustments.${idx}.quantity`}
-                  render={({ field }) => (
-                    <FormItem className="flex-1 space-y-[7.05px] px-6 py-7">
-                      <FormControl>
-                        <AdjustmentQty field={field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
+                <div className="flex items-center gap-2.5 px-6 py-7">
+                  <FormField
+                    control={form.control}
+                    name={`legs.${index}.adjustments.${idx}.quantity`}
+                    render={({ field }) => (
+                      <FormItem className="flex-1 space-y-[7.05px]">
+                        <FormControl>
+                          <AdjustmentQty field={field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
 
-                <div className="flex gap-2.5 px-6 py-7">
                   <FormField
                     control={form.control}
                     name={`legs.${index}.adjustments.${idx}.positions`}

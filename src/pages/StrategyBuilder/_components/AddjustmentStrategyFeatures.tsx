@@ -31,16 +31,16 @@ export default function AdjustmentStrategyFeatures({
   >[];
 }) {
   return (
-    <div className="flex max-w-xs flex-wrap">
+    <div className="bg-card flex flex-wrap rounded-b-xl px-6 pb-7">
       {fields &&
         fields.length > 0 &&
         fields.map((_, idx) => (
-          <div key={fields[idx].id} className="bg-card flex">
+          <div key={fields[idx].id} className="grid grid-cols-4 gap-2.5">
             <FormField
               control={form.control}
               name={`legs.${index}.adjustments.${idx}.target`}
               render={({ field }) => (
-                <FormItem className="flex-1 space-y-[7.05px] px-6 py-7">
+                <FormItem className="flex-1 space-y-[7.05px]">
                   <FormLabel
                     htmlFor={`legs.${index}.adjustments.${idx}.target`}
                     className="cursor-pointer text-[9px] leading-[22px] font-normal"
@@ -63,9 +63,9 @@ export default function AdjustmentStrategyFeatures({
                         }
                         disabled={!field?.value?.active}
                       >
-                        <SelectTrigger className="w-full cursor-pointer border-2 border-[#D3D3D3] bg-transparent text-[#8C8C8C]">
+                        <SelectTrigger className="w-full flex-1 cursor-pointer border-2 border-[#D3D3D3] bg-transparent text-[#8C8C8C]">
                           <SelectValue
-                            placeholder="Select Strike Criteria"
+                            placeholder="$/%"
                             className="placeholder:text-[#8C8C8C]"
                           />
                         </SelectTrigger>
@@ -87,6 +87,7 @@ export default function AdjustmentStrategyFeatures({
                             value: e.target.value,
                           })
                         }
+                        className="flex-1"
                       />
                     </div>
                   </FormControl>
@@ -99,7 +100,7 @@ export default function AdjustmentStrategyFeatures({
               control={form.control}
               name={`legs.${index}.adjustments.${idx}.stoploss`}
               render={({ field }) => (
-                <FormItem className="flex-1 space-y-[7.05px] px-6 py-7">
+                <FormItem className="flex-1 space-y-[7.05px]">
                   <FormLabel
                     htmlFor={`legs.${index}.adjustments.${idx}.stoploss`}
                     className="cursor-pointer text-[9px] leading-[22px] font-normal"
@@ -124,7 +125,7 @@ export default function AdjustmentStrategyFeatures({
                       >
                         <SelectTrigger className="w-full cursor-pointer border-2 border-[#D3D3D3] bg-transparent text-[#8C8C8C]">
                           <SelectValue
-                            placeholder="Select Strike Criteria"
+                            placeholder="$/%"
                             className="placeholder:text-[#8C8C8C]"
                           />
                         </SelectTrigger>
@@ -158,7 +159,7 @@ export default function AdjustmentStrategyFeatures({
               control={form.control}
               name={`legs.${index}.adjustments.${idx}.trailSL`}
               render={({ field }) => (
-                <FormItem className="flex-1 space-y-[7.05px] px-6 py-7">
+                <FormItem className="flex-1 space-y-[7.05px]">
                   <FormLabel
                     htmlFor={`legs.${index}.adjustments.${idx}.trailSL`}
                     className="cursor-pointer text-[9px] leading-[22px] font-normal"
@@ -183,7 +184,7 @@ export default function AdjustmentStrategyFeatures({
                       >
                         <SelectTrigger className="w-full cursor-pointer border-2 border-[#D3D3D3] bg-transparent text-[#8C8C8C]">
                           <SelectValue
-                            placeholder="Select Strike Criteria"
+                            placeholder="$/%"
                             className="placeholder:text-[#8C8C8C]"
                           />
                         </SelectTrigger>
@@ -217,7 +218,7 @@ export default function AdjustmentStrategyFeatures({
               control={form.control}
               name={`legs.${index}.adjustments.${idx}.waitAndTrade`}
               render={({ field }) => (
-                <FormItem className="flex-1 space-y-[7.05px] px-6 py-7">
+                <FormItem className="flex-1 space-y-[7.05px]">
                   <FormLabel
                     htmlFor={`legs.${index}.adjustments.${idx}.waitAndTrade`}
                     className="cursor-pointer text-[9px] leading-[22px] font-normal"
@@ -242,7 +243,7 @@ export default function AdjustmentStrategyFeatures({
                       >
                         <SelectTrigger className="w-full cursor-pointer border-2 border-[#D3D3D3] bg-transparent text-[#8C8C8C]">
                           <SelectValue
-                            placeholder="Select Strike Criteria"
+                            placeholder="$/%"
                             className="placeholder:text-[#8C8C8C]"
                           />
                         </SelectTrigger>
@@ -276,7 +277,7 @@ export default function AdjustmentStrategyFeatures({
               control={form.control}
               name={`legs.${index}.adjustments.${idx}.reEntrySL`}
               render={({ field }) => (
-                <FormItem className="flex-1 space-y-[7.05px] px-6 py-7">
+                <FormItem className="flex-1 space-y-[7.05px]">
                   <FormLabel
                     htmlFor={`legs.${index}.adjustments.${idx}.reEntrySL`}
                     className="cursor-pointer text-[9px] leading-[22px] font-normal"
@@ -301,7 +302,7 @@ export default function AdjustmentStrategyFeatures({
                       >
                         <SelectTrigger className="w-full cursor-pointer border-2 border-[#D3D3D3] bg-transparent text-[#8C8C8C]">
                           <SelectValue
-                            placeholder="Select Strike Criteria"
+                            placeholder="$/%"
                             className="placeholder:text-[#8C8C8C]"
                           />
                         </SelectTrigger>
@@ -335,7 +336,7 @@ export default function AdjustmentStrategyFeatures({
               control={form.control}
               name={`legs.${index}.adjustments.${idx}.reEntryTP`}
               render={({ field }) => (
-                <FormItem className="flex-1 space-y-[7.05px] px-6 py-7">
+                <FormItem className="flex-1 space-y-[7.05px]">
                   <FormLabel
                     htmlFor={`legs.${index}.adjustments.${idx}.reEntryTP`}
                     className="cursor-pointer text-[9px] leading-[22px] font-normal"
@@ -360,7 +361,7 @@ export default function AdjustmentStrategyFeatures({
                       >
                         <SelectTrigger className="w-full cursor-pointer border-2 border-[#D3D3D3] bg-transparent text-[#8C8C8C]">
                           <SelectValue
-                            placeholder="Select Strike Criteria"
+                            placeholder="$/%"
                             className="placeholder:text-[#8C8C8C]"
                           />
                         </SelectTrigger>
@@ -394,7 +395,7 @@ export default function AdjustmentStrategyFeatures({
               control={form.control}
               name={`legs.${index}.adjustments.${idx}.rangeBreakout`}
               render={({ field }) => (
-                <FormItem className="flex-1 space-y-[7.05px] px-6 py-7">
+                <FormItem className="flex-1 space-y-[7.05px]">
                   <FormLabel
                     htmlFor={`legs.${index}.adjustments.${idx}.rangeBreakout`}
                     className="cursor-pointer text-[9px] leading-[22px] font-normal"
@@ -419,7 +420,7 @@ export default function AdjustmentStrategyFeatures({
                       >
                         <SelectTrigger className="w-full cursor-pointer border-2 border-[#D3D3D3] bg-transparent text-[#8C8C8C]">
                           <SelectValue
-                            placeholder="Select Strike Criteria"
+                            placeholder="$/%"
                             className="placeholder:text-[#8C8C8C]"
                           />
                         </SelectTrigger>

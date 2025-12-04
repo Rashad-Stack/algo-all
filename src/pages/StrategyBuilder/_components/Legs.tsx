@@ -32,7 +32,7 @@ export default function Legs({
 }) {
   return (
     <section className="px-5">
-      <div className="bg-primary/30 border-primary/20 rounded-xl border-2">
+      <div className="border-primary/20 rounded-xl border-2 bg-[#FBDDBC]">
         <div className="flex items-center gap-2 px-7 pt-7">
           <h3 className="text-sm leading-[100%] font-medium">Legs</h3>
           <Badge className="bg-primary/30 w-[33px] px-3.5 py-[3px] text-[10px] text-[#482A09]">
@@ -83,7 +83,7 @@ export default function Legs({
                     </button>
                   </div>
                 </AccordionTrigger>
-                <AccordionContent className="rounded-[6px] bg-transparent">
+                <AccordionContent className="mt-2 bg-[#FBDDBC]">
                   <StrategyConfigPanel form={form} index={index} />
                   <StrategyFeatures form={form} index={index} />
                   <Adjustment form={form} index={index} />
