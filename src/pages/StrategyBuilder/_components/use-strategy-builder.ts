@@ -220,6 +220,57 @@ const formSchema = z.object({
         .optional(),
     }),
   ),
+
+  // Smart Margin Execution
+  sellDelay: z
+    .object({
+      enabled: z.boolean(),
+      delaySeconds: z.number().min(0, "Delay must be at least 0 seconds"),
+    })
+    .optional(),
+
+  // Days to Execute
+  daysExecute: z
+    .object({
+      allDays: z.boolean(),
+      monday: z.boolean(),
+      tuesday: z.boolean(),
+      wednesday: z.boolean(),
+      thursday: z.boolean(),
+      friday: z.boolean(),
+      saturday: z.boolean(),
+      sunday: z.boolean(),
+    })
+    .transform((data) => {
+      if (data.allDays) {
+        return {
+          ...data,
+          monday: true,
+          tuesday: true,
+          wednesday: true,
+          thursday: true,
+          friday: true,
+          saturday: true,
+          sunday: true,
+        };
+      }
+      return data;
+    })
+    .optional(),
+
+  // Profit Management System
+  profit: z
+    .object({
+      enabled: z.boolean(),
+      lockProfile: z.enum(["lock-first", "lock-all"], {
+        message: "Please select a valid lock profile option",
+      }),
+      profitReaches: z.string().min(1, "Profit reaches is required"),
+      lockProfitAt: z.string().min(1, "Lock profit at is required"),
+      increaseInProfit: z.string().min(1, "Increase in profit is required"),
+      trailMinimumProfit: z.string().min(1, "Trail minimum profit is required"),
+    })
+    .optional(),
 });
 
 // Export the inferred type
@@ -264,6 +315,28 @@ export default function useStrategyBuilder() {
       rangeBreakout: false,
       squareOffOnError: false,
       legs: [],
+      sellDelay: {
+        enabled: false,
+        delaySeconds: 0,
+      },
+      daysExecute: {
+        allDays: false,
+        monday: false,
+        tuesday: false,
+        wednesday: false,
+        thursday: false,
+        friday: false,
+        saturday: false,
+        sunday: false,
+      },
+      profit: {
+        enabled: false,
+        lockProfile: "lock-first",
+        profitReaches: "",
+        lockProfitAt: "",
+        increaseInProfit: "",
+        trailMinimumProfit: "",
+      },
     },
   });
 
