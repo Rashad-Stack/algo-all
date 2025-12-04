@@ -130,7 +130,94 @@ const formSchema = z.object({
         value: z.string().min(0, "Range Breakout must be at least 0"),
         active: z.boolean(),
       }),
+
+      // |Add adjustment settings here
       adjustment: z.boolean(),
+      adjustmentOption: z
+        .enum(
+          [
+            "roll-tested-wing",
+            "hedge-on-big-loss",
+            "convert-to-butterfly",
+            "weekly-roll-to-next-expiry",
+            "lock-profit-&-trail",
+          ],
+          {
+            message: "Please select a valid adjustment option",
+          },
+        )
+        .optional(),
+      adjustments: z
+        .array(
+          z.object({
+            strikeCriteria: z.enum(["ITM", "OTM", "ATM"], {
+              message: "Please select a valid duration",
+            }),
+            strikeType: z.enum(["ITM", "OTM", "ATM"], {
+              message: "Please select a valid strike type",
+            }),
+            expiryType: z.enum(["weekly", "monthly"], {
+              message: "Please select a valid expiry type",
+            }),
+            quantity: string().min(1, { message: "Quantity is required" }),
+            positions: z.enum(["BUY", "SELL"], {
+              message: "Please select a valid position",
+            }),
+            optionType: z.enum(["CE", "PE"], {
+              message: "Please select a valid option type",
+            }),
+            target: z.object({
+              type: z.enum(["%", "$"], {
+                message: "Please select a valid target type",
+              }),
+              value: z.string().min(0, "Target must be at least 0"),
+              active: z.boolean(),
+            }),
+            stoploss: z.object({
+              type: z.enum(["%", "$"], {
+                message: "Please select a valid stoploss type",
+              }),
+              value: z.string().min(0, "Stoploss must be at least 0"),
+              active: z.boolean(),
+            }),
+            trailSL: z.object({
+              type: z.enum(["%", "$"], {
+                message: "Please select a valid trail SL type",
+              }),
+              value: z.string().min(0, "Trail SL must be at least 0"),
+              active: z.boolean(),
+            }),
+            waitAndTrade: z.object({
+              type: z.enum(["%", "$"], {
+                message: "Please select a valid wait and trade type",
+              }),
+              value: z.string().min(0, "Wait and Trade must be at least 0"),
+              active: z.boolean(),
+            }),
+            reEntrySL: z.object({
+              type: z.enum(["%", "$"], {
+                message: "Please select a valid re-entry SL type",
+              }),
+              value: z.string().min(0, "Re-entry SL must be at least 0"),
+              active: z.boolean(),
+            }),
+            reEntryTP: z.object({
+              type: z.enum(["%", "$"], {
+                message: "Please select a valid re-entry TP type",
+              }),
+              value: z.string().min(0, "Re-entry TP must be at least 0"),
+              active: z.boolean(),
+            }),
+            rangeBreakout: z.object({
+              type: z.enum(["%", "$"], {
+                message: "Please select a valid range breakout type",
+              }),
+              value: z.string().min(0, "Range Breakout must be at least 0"),
+              active: z.boolean(),
+            }),
+          }),
+        )
+        .optional(),
     }),
   ),
 });
